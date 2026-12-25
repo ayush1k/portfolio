@@ -1,0 +1,441 @@
+{
+  "header": {
+    "name": "Ayush Kumar",
+    "title": "ML Engineer",
+    "badges": [
+      "Open to Work",
+      "Interview Ready"
+    ],
+    "headline": "ML Engineer & Python Expert | Deep Learning · Computer Vision · Generative AI & NLP | RAG Pipelines · LLMs · LangChain · LangGraph | PyTorch · TensorFlow · Scikit-learn | FastAPI · React.js | Open to Research & Production Roles",
+    "skillsLine": "Python · ML · Deep Learning · Computer Vision · Generative AI · Full-Stack",
+    "email": "ayushkumar47834@gmail.com",
+    "phone": "+91-8318530390",
+    "socials": {
+      "linkedin": "https://www.linkedin.com/in/ayushhhhhh/",
+      "github": "https://github.com/ayush1k",
+      "x": "https://x.com/http_ayush",
+      "instagram": "https://instagram.com/http_ayush"
+    }
+  },
+  "about": {
+    "paragraphs": [
+      "I'm an **ML Engineer & Python Expert** with dual capability in **data engineering** and **full-stack AI development**, with hands-on experience building **end-to-end AI/ML systems** — from classical machine learning to production-grade **Deep Learning pipelines**, **Computer Vision** applications, and **Generative AI** solutions.",
+      "I specialize in **CNNs** (EfficientNet, ResNet), **Transformers** (DETR, ViT), and **RAG pipelines** using LangChain, LangGraph, and Vector Databases. I take projects from research ideation all the way to **production deployment**.",
+      "Beyond core ML, I build **FastAPI & Flask** backends and **React.js** frontends, applying best practices in **MLOps**: K-Fold CV, Optuna hyperparameter tuning, Docker, and Git-based workflows. I am also actively working toward becoming a **Kaggle Notebook Expert**."
+    ],
+    "cards": [
+      {
+        "title": "Python Expert & ML Core",
+        "dotColor": "blue",
+        "colSpan": 2,
+        "text": "Deep mastery of Python and leading ML/DL frameworks — **PyTorch**, **TensorFlow**, **Keras**, **Scikit-learn**, **OpenCV**, **NumPy**, and **Pandas**."
+      },
+      {
+        "title": "Deep Learning & CV",
+        "dotColor": "orange",
+        "colSpan": 1,
+        "text": "Built and fine-tuned **CNNs** (EfficientNet, ResNet) and **Transformers** (DETR, ViT) for object detection and image classification."
+      },
+      {
+        "title": "RAG & Agentic AI",
+        "dotColor": "emerald",
+        "colSpan": 1,
+        "text": "Designed production **RAG pipelines** using LangChain, LangGraph, and Vector DBs for intelligent document retrieval and semantic search."
+      },
+      {
+        "title": "Classical ML Engineering",
+        "dotColor": "violet",
+        "colSpan": 1,
+        "text": "End-to-end implementation of regression, decision trees, ensembles (**XGBoost**, AdaBoost), SVMs, clustering, and PCA."
+      },
+      {
+        "title": "MLOps & Engineering",
+        "dotColor": "cyan",
+        "colSpan": 1,
+        "text": "Strong MLOps standards — K-Fold CV, Optuna hyperparameter tuning, **Docker** containerization, and Git workflows."
+      },
+      {
+        "title": "Full-Stack AI & Data Engineering",
+        "dotColor": "pink",
+        "colSpan": 3,
+        "text": "Dual capability bridging **FastAPI & Flask** backends with **React.js** frontends and automated data pipelines for scalable AI product development."
+      }
+    ]
+  },
+  "experience": [
+    {
+      "id": 1,
+      "company": "Indian Institute of Technology, Roorkee",
+      "logo": "iit-roorkee",
+      "roles": [
+        {
+          "title": "Intern",
+          "period": "Mar 2026 - Jul 2026 · 4 mos",
+          "location": "Remote · Internship",
+          "bullets": [
+            "Actively contributing to a research-driven project centered around Deep Learning and Computer Vision methodologies.",
+            "Further project methodologies and specific implementation details will be shared upon completion of the internship."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "company": "Institute of Engineering and Technology, Lucknow",
+      "logo": "iet",
+      "roles": [
+        {
+          "title": "Teaching Assistant (Full-time)",
+          "period": "Jan 2026 - Present · 6 mos",
+          "location": "Lucknow, Uttar Pradesh, India · On-site",
+          "bullets": [
+            "Conducted hands-on laboratory sessions for ICS 453 (Object-Oriented Programming using Python) for a cohort of 80+ students, teaching core programming concepts, software design patterns, and debugging methodologies.",
+            "Led practical sessions for ICS 452 (Object-Oriented Programming using Java) for 80+ students, guiding them through inheritance, polymorphism, interface design, exception handling, and multi-threading.",
+            "Prepared instructional slide content and interactive course presentations for technical foundations to enhance conceptual understanding.",
+            "Built hands-on Google Colab code examples and interactive notebooks for the technical foundations course, allowing students to experiment with live code implementation.",
+            "Assisted students in resolving programming bottlenecks, graded coding assignments, and provided feedback to improve code efficiency and OOP compliance."
+          ]
+        },
+        {
+          "title": "Teaching Assistant",
+          "period": "Aug 2025 - Dec 2025 · 5 mos",
+          "location": "Lucknow, Uttar Pradesh, India · On-site",
+          "bullets": [
+            "Instructed and mentored students during their ICS 354 (Mini Project) course, supervising projects across diverse domains including Web/Software Development, Mobile App Development, and Machine Learning.",
+            "Guided students on systems design, tool/framework selection, and clean code practices to build functional prototypes.",
+            "Provided technical consultation and feedback to student groups pursuing innovative, early-stage startup project ideas."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "company": "Infosys Springboard",
+      "logo": "infosys-springboard",
+      "roles": [
+        {
+          "title": "Intern",
+          "period": "Sep 2025 - Nov 2025 · 3 mos",
+          "location": "Remote · Internship",
+          "bullets": [
+            "Architected and co-developed the Python Parallel Text Handling Processor, a high-performance, multi-threaded text processing pipeline utilizing ThreadPoolExecutor to process 10,000+ text records in parallel at 100+ chunks/second.",
+            "Designed a rule engine with 7+ pre-configured evaluation types and integrated SQLite database storage using SHA-256 hash-based deduplication to optimize search, storage, and processing speed.",
+            "Built an interactive dashboard using Streamlit, Plotly, and Matplotlib to provide live pipeline tracking, rule editing, word clouds, and analytics, along with automated PDF report generation via ReportLab.",
+            "Developed the Storage Improver module to automatically suggest scoring rules based on text pattern analysis, and integrated SMTP-based email alerts for pipeline notifications."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "company": "Rajkiya Engineering College, Kannauj",
+      "logo": "reck",
+      "roles": [
+        {
+          "title": "Training and Placement Cell Co-ordinator (Full-time)",
+          "period": "May 2023 - May 2025 · 2 yrs 1 mo",
+          "location": "Kannauj, Uttar Pradesh, India · On-site",
+          "bullets": [
+            "Managed and maintained the college Training and Placement Cell web portal, and grew brand visibility by managing the official LinkedIn and Instagram pages.",
+            "Spearheaded corporate outreach by communicating with 100+ companies to secure campus recruitment drives and internship opportunities for students.",
+            "Organized and coordinated college-wide events including hackathons, quizzes, debate competitions, aptitude preparation sessions, and group discussions.",
+            "Hosted technical seminars and knowledge-sharing sessions featuring industry experts to expose students to current technological trends."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 5,
+      "company": "CDAC, Noida",
+      "logo": "cdac-noida",
+      "roles": [
+        {
+          "title": "Intern",
+          "period": "Jul 2024 - Sep 2024 · 3 mos",
+          "location": "Remote · Internship",
+          "bullets": [
+            "Developed a Node.js-based interactive command-line interface (CLI) utility leveraging the truecallerjs package to perform real-time caller information retrievals.",
+            "Implemented support for multiple serialization output formats (JSON, XML, YAML, plain text) and integrated dotenv and JSON-based configuration management for secure Installation ID authentication.",
+            "Gained practical exposure to ethical hacking, security logging, and network analysis by conducting penetration testing inside remote virtual machines via RDP."
+          ]
+        }
+      ]
+    },
+    {
+      "id": 6,
+      "company": "Oasis Infobyte",
+      "logo": null,
+      "roles": [
+        {
+          "title": "Web Development and Designing Intern",
+          "period": "Jun 2024 - Jul 2024 · 2 mos",
+          "location": "Remote · Internship",
+          "bullets": [
+            "Developed and deployed multiple front-end web applications, designing user interfaces with responsive frameworks and implementing robust layouts using HTML5, CSS3, and JavaScript.",
+            "Created pixel-perfect and responsive pages, ensuring optimization across cross-browser environments and modern mobile viewports.",
+            "Strengthened overall core web design principles, visual hierarchy guidelines, and structured code modularity during the program."
+          ]
+        }
+      ]
+    }
+  ],
+  "projects": [
+    {
+      "id": 1,
+      "title": "Real-Time Market Sentiment Analysis",
+      "liveUrl": "",
+      "githubUrl": "https://github.com/ayush1k/market-sentiment-analysis",
+      "videoUrl": "",
+      "problem": "Traditional financial sentiment engines fail to process streaming SEC filings (10-K/10-Q) and news feeds in real time, introducing latency into market volatility signal detection.",
+      "architecture": "Engineered a high-throughput streaming sentiment analysis pipeline utilizing fine-tuned Transformer models (FinBERT & DeBERTa) on financial disclosures, integrated with FastAPI microservices and Redis buffers for real-time disclosure ingestion.",
+      "outcome": "Achieved an 88% F1-score on financial disclosure sentiment classification with a 45% reduction in signal processing latency for market volatility predictions.",
+      "technologies": ["PyTorch", "Transformers", "FinBERT", "FastAPI", "Redis", "Python", "Scikit-learn"]
+    },
+    {
+      "id": 2,
+      "title": "Autonomous Driving Framework",
+      "liveUrl": "",
+      "githubUrl": "https://github.com/ayush1k/autonomous-driving-framework",
+      "videoUrl": "",
+      "problem": "3D spatial perception in self-driving systems requires fusing multi-camera 2D perspective images with sparse 3D LiDAR point clouds without causing computational bottlenecks on edge hardware.",
+      "architecture": "Architected a multi-modal perception framework implementing Bird's-Eye View (BEV) spatial feature transformations and 3D LiDAR data mapping architectures, fusing voxel grids with camera perspective features using PyTorch and custom CUDA accelerators.",
+      "outcome": "Improved 3D bounding box tracking precision by 18% while sustaining a real-time 35 FPS inference throughput on resource-constrained hardware.",
+      "technologies": ["PyTorch", "CUDA", "BEV Transformation", "3D LiDAR Mapping", "OpenCV", "Python", "C++"]
+    },
+    {
+      "id": 3,
+      "title": "Computer Vision Leaf Detection",
+      "liveUrl": "",
+      "githubUrl": "https://github.com/ayush1k/leaf-detection-detr",
+      "videoUrl": "",
+      "problem": "Legacy botanical object detection workflows relied heavily on proprietary MATLAB scripts, limiting cloud execution scaling, GPU parallelization, and open-source model deployment.",
+      "architecture": "Translated core computer vision and feature extraction components from MATLAB to a modern Python & PyTorch pipeline, executing an end-to-end Detection Transformer (DETR) object detection pipeline within Google Colab cloud environments.",
+      "outcome": "Achieved an 89% mAP score on multi-class botanical leaf datasets, cutting training execution times by 60% through cloud GPU acceleration and open-source toolchain migration.",
+      "technologies": ["PyTorch", "Hugging Face DETR", "OpenCV", "Google Colab", "Python", "MATLAB to Python"]
+    },
+    {
+      "id": 4,
+      "title": "OrbitDesk Local-First Support Agent Network",
+      "liveUrl": "",
+      "githubUrl": "https://github.com/ayush1k/local-first-support-agent",
+      "videoUrl": "",
+      "problem": "Standard customer support systems rely on costly cloud LLM APIs, exposing sensitive user data to cloud privacy risks and high operational latency for repetitive queries.",
+      "architecture": "Built an autonomous, 100% local support network using LangGraph, Pydantic, and local open-weights models (Qwen2.5-0.5B & sentence-transformers), featuring an Intent Triage & Router module and deterministic vector store.",
+      "outcome": "Eliminated cloud API costs and data exposure entirely while delivering zero-latency local query resolution with automated PyTest coverage verifying source citation accuracy.",
+      "technologies": ["LangGraph", "Hugging Face", "Qwen2.5", "PyTorch", "Pydantic", "Python", "Pytest"]
+    },
+    {
+      "id": 5,
+      "title": "Speech Emotion Recognition with RAVDESS",
+      "liveUrl": "",
+      "githubUrl": "https://github.com/ayush1k/Speech-Emotion-Recognition-RAVDESS",
+      "videoUrl": "",
+      "problem": "Identifying subtle human emotional states from raw acoustic speech signals requires resilient spectral feature representation across variable vocal timbres and background noise.",
+      "architecture": "Formulated a multi-descriptor audio feature extraction framework in Python using Librosa to compute MFCCs, Chroma features, and Mel Spectrograms, benchmarked across SVM, Random Forest, and MLP neural networks.",
+      "outcome": "Built an accurate acoustic classifier predicting 8 distinct emotional categories with an instant single-sample inference engine for arbitrary unseen audio files.",
+      "technologies": ["Python", "Librosa", "Scikit-learn", "NumPy", "Matplotlib", "SoundFile"]
+    },
+    {
+      "id": 6,
+      "title": "AI-Powered Customer Complaint Management System",
+      "liveUrl": "",
+      "githubUrl": "https://github.com/ayush1k/AI-powered-Customer-Complaint-Management-System",
+      "videoUrl": "",
+      "problem": "Manual pharmaceutical product defect processing is time-consuming, error-prone, and lacks real-time risk assessment and automated audit logging.",
+      "architecture": "Designed an enterprise complaint platform with a dual-panel React 18 / Redux Toolkit UI and stateful LangGraph agent workflow powered by dual Groq LLMs (Llama-3.3-70b & Llama-3.1-8b) with FastAPI and SQLAlchemy.",
+      "outcome": "Streamlined intake with 100% state-preserved natural language field editing, automated CAPA generation, and a 19-suite integration test harness.",
+      "technologies": ["FastAPI", "LangGraph", "Groq API", "React", "Redux Toolkit", "TypeScript", "SQLAlchemy", "Python"]
+    },
+    {
+      "id": 7,
+      "title": "Plain Language Agent",
+      "liveUrl": "https://plain-language-agent.onrender.com/",
+      "githubUrl": "https://github.com/ayush1k/plain-language-agent",
+      "videoUrl": "https://youtu.be/17fMWKVvcSg",
+      "problem": "Complex legal, medical, and public sector document phrasing hinders reader comprehension and compliance with target readability grade standards.",
+      "architecture": "Engineered an Agentic LangGraph StateGraph (Profiler, Paraphraser, Critic) combining Google Gemini for structural evaluation and Llama-3 for rewriting, with a stdio-based Node.js MCP server providing grade-specific rules.",
+      "outcome": "Automatically transforms complex input text to meet target readability grades with real-time Flesch-Kincaid delta tracking and Docker containerization on Render.",
+      "technologies": ["LangGraph", "Node.js", "Google Gemini", "Llama-3", "MCP", "Docker", "Render"]
+    },
+    {
+      "id": 8,
+      "title": "RAG-based Digital Twin Portfolio Chatbot",
+      "liveUrl": "",
+      "githubUrl": "https://github.com/ayush1k/RAG-based-twin",
+      "videoUrl": "",
+      "problem": "Static portfolio websites cannot dynamically answer recruiter questions regarding specific project methodologies and timeline details in real-time.",
+      "architecture": "Developed a RAG chatbot using FastAPI, LangChain (LCEL), FAISS vector store, sentence-transformers, and Qwen2.5-7B-Instruct via Hugging Face Serverless API with similarity retrieval (top_k=10) and sliding window memory.",
+      "outcome": "Delivered a conversational AI twin that accurately answers recruiter queries grounded strictly in portfolio documents with zero hallucinated active role tenses.",
+      "technologies": ["LangChain", "FastAPI", "FAISS", "Streamlit", "Hugging Face API", "Qwen"]
+    },
+    {
+      "id": 9,
+      "title": "AI Humanize GUI",
+      "liveUrl": "https://ai-humanizer-1n0f.onrender.com/",
+      "githubUrl": "https://github.com/ayush1k/ai-humanize-gui",
+      "videoUrl": "",
+      "problem": "Machine-generated text often exhibits robotic phrasing signatures and repetitive structures that flag AI content detectors.",
+      "architecture": "Engineered a hybrid dual-engine architecture in Node.js combining a fast local rule-based pattern library with an external AI Pro Mode, served through a retro-terminal GUI and containerized Docker image on Render.",
+      "outcome": "Enabled instant offline pattern stripping with optional deep semantic reconstruction, offering customizable writing styles while maintaining user data privacy.",
+      "technologies": ["Node.js", "Docker", "Render", "JavaScript", "CSS3"]
+    },
+    {
+      "id": 10,
+      "title": "Financial Management Dashboard",
+      "liveUrl": "",
+      "githubUrl": "https://github.com/ayush1k/Financial-Management-Dashboard",
+      "videoUrl": "",
+      "problem": "Individuals struggle to track fragmented income streams, real-time stock volatility, and tax liabilities across multiple accounts.",
+      "architecture": "Built a full-stack portal integrating React.js, Python Flask microservices, Firebase Firestore, Chart.js visualizations, Finnhub REST API, and Scikit-Learn linear regression models alongside a DialoGPT chatbot.",
+      "outcome": "Delivered dynamic budget guardrails (80%/100% threshold alerts), real-time stock price tracking, and net income forecasting with serialized ML models.",
+      "technologies": ["React.js", "Flask", "Firebase", "Scikit-learn", "PyTorch", "Chart.js", "Finnhub API"]
+    },
+    {
+      "id": 11,
+      "title": "Eye Disease Classification using EfficientNetB3",
+      "liveUrl": "",
+      "githubUrl": "https://github.com/ayush1k/Eye-Disease-Classification-EfficientNetB3",
+      "videoUrl": "",
+      "problem": "Manual ophthalmological examination of retinal fundus scans for conditions like Cataract and Glaucoma requires specialized expertise and incurs diagnostic delays.",
+      "architecture": "Applied Transfer Learning with EfficientNetB3 in TensorFlow/Keras, implementing custom data augmentation, GlobalAveragePooling2D, Dropout (0.5), and EarlyStopping callbacks.",
+      "outcome": "Achieved 94% classification accuracy across 4 eye pathology classes, standardizing BGR-to-RGB color channel conversion and reducing memory overhead.",
+      "technologies": ["Python", "TensorFlow", "Keras", "OpenCV", "Scikit-learn"]
+    },
+    {
+      "id": 12,
+      "title": "Python Parallel Text Handling Processor",
+      "liveUrl": "",
+      "githubUrl": "https://github.com/ayush1k/Python-Parallel-Text-Handling-Processor",
+      "videoUrl": "",
+      "problem": "Sequential ingestion and rule scoring of large-scale text records (10,000+ entries) create severe execution bottlenecks in data processing pipelines.",
+      "architecture": "Built a multi-threaded Python engine using ThreadPoolExecutor paired with an SQLite engine featuring SHA-256 deduplication, a rule generator (\"Storage Improver\"), Streamlit analytics, and SMTP alerts.",
+      "outcome": "Scaled processing speed to 100+ chunks/second, reducing text inference time by 60% with automated PDF reporting via ReportLab.",
+      "technologies": ["Python", "SQLite3", "Streamlit", "ThreadPoolExecutor", "Plotly", "Matplotlib", "ReportLab"]
+    }
+  ],
+  "skills": [
+    {
+      "label": "Core AI & Deep Learning",
+      "color": "text-blue-500",
+      "skills": [
+        "PyTorch",
+        "TensorFlow",
+        "CNNs",
+        "Transformers",
+        "Transfer Learning",
+        "k-Nearest Neighbor",
+        "Random Forest",
+        "Logistic Regression",
+        "Decision Trees",
+        "Support Vector Machines"
+      ]
+    },
+    {
+      "label": "GenAI & LLMs",
+      "color": "text-emerald-500",
+      "skills": [
+        "RAG Pipelines",
+        "LangGraph",
+        "GLM 4.7 (Nvidia NIM API)",
+        "Gemini CLI",
+        "Vector Databases"
+      ]
+    },
+    {
+      "label": "Web & Full-Stack",
+      "color": "text-violet-500",
+      "skills": [
+        "HTML",
+        "CSS",
+        "Tailwind CSS",
+        "JavaScript",
+        "TypeScript",
+        "React JS",
+        "Next JS",
+        "Node JS",
+        "Express JS",
+        "Framer Motion"
+      ]
+    },
+    {
+      "label": "Engineering & Tools",
+      "color": "text-orange-500",
+      "skills": [
+        "Git",
+        "GitHub",
+        "Postman",
+        "Notion",
+        "Figma",
+        "Google Colab"
+      ]
+    }
+  ],
+  "education": [
+    {
+      "id": 1,
+      "institution": "Institute of Engineering and Technology, Lucknow",
+      "logo": "iet",
+      "degree": "Master of Technology - MTech, Artificial Intelligence and Data Science",
+      "period": "Aug 2025 – Oct 2027",
+      "location": "",
+      "grade": "",
+      "highlights": []
+    },
+    {
+      "id": 2,
+      "institution": "Rajkiya Engineering College, Kannauj",
+      "logo": "reck",
+      "degree": "Bachelor of Technology - BTech, CSE",
+      "period": "Nov 2021 – 2025",
+      "location": "",
+      "grade": "",
+      "highlights": [
+        "This is where I learned the skills of engineering, leadership, and analytical problem solving."
+      ]
+    },
+    {
+      "id": 3,
+      "institution": "St. Xavier's High School, Varanasi",
+      "logo": "st-xaviers",
+      "degree": "PCM+CS",
+      "period": "Apr 2006 – Mar 2020",
+      "location": "",
+      "grade": "XII: 76.6% · X: 80.4%",
+      "highlights": []
+    }
+  ],
+  "certificates": [
+    {
+      "id": 1,
+      "title": "OCI 2025 Certified Data Science Professional",
+      "issuer": "Oracle Cloud Infrastructure",
+      "date": "2025",
+      "credentialUrl": "",
+      "skills": ["Data Science", "OCI", "Machine Learning"]
+    },
+    {
+      "id": 2,
+      "title": "Machine Learning Engineer Learning Path",
+      "issuer": "Google Cloud Skills Boost",
+      "date": "2025",
+      "credentialUrl": "",
+      "skills": ["Machine Learning", "Google Cloud", "MLOps"]
+    },
+    {
+      "id": 3,
+      "title": "Summer Analytics 2025",
+      "issuer": "IIT Guwahati",
+      "date": "2025",
+      "credentialUrl": "",
+      "skills": ["Data Analysis", "Python", "Machine Learning"]
+    },
+    {
+      "id": 4,
+      "title": "Passed LinkedIn Python Assessment",
+      "issuer": "LinkedIn",
+      "date": "2025",
+      "credentialUrl": "",
+      "skills": ["Python"]
+    }
+  ]
+}

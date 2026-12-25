@@ -1,5 +1,6 @@
 import React, { useContext } from 'react';
 import { ThemeContext } from '../context/ThemeContext';
+import { PortfolioContext } from '../context/PortfolioContext';
 
 /* ── Reusable section heading ─────────────────────────────── */
 const SectionHeading = ({ children, theme }) => {
@@ -12,9 +13,44 @@ const SectionHeading = ({ children, theme }) => {
   );
 };
 
+/* ── Inline **bold** markdown helper ──────────────────────── */
+const renderBoldText = (text, strongClass) => {
+  if (!text) return null;
+  const parts = String(text).split(/(\*\*[^*]+\*\*)/g);
+  return parts.map((part, i) => {
+    if (part.startsWith('**') && part.endsWith('**')) {
+      return (
+        <strong key={i} className={strongClass}>
+          {part.slice(2, -2)}
+        </strong>
+      );
+    }
+    return <React.Fragment key={i}>{part}</React.Fragment>;
+  });
+};
+
+const DOT_COLORS = {
+  blue: 'bg-blue-500',
+  orange: 'bg-orange-500',
+  emerald: 'bg-emerald-500',
+  violet: 'bg-violet-500',
+  cyan: 'bg-cyan-500',
+  pink: 'bg-pink-500',
+};
+
+const COL_SPANS = {
+  1: 'md:col-span-1 lg:col-span-1',
+  2: 'md:col-span-2 lg:col-span-2',
+  3: 'md:col-span-2 lg:col-span-3',
+};
+
 /* ── About section ────────────────────────────────────────── */
 const About = () => {
   const { theme } = useContext(ThemeContext);
+  const { portfolio } = useContext(PortfolioContext);
+  const about = portfolio.about || {};
+  const paragraphs = Array.isArray(about.paragraphs) ? about.paragraphs : [];
+  const cards = Array.isArray(about.cards) ? about.cards : [];
 
   const strongColor = theme === 'dark' ? 'text-[#c4b07a]' : 'text-gray-800';
   const bannerText  = theme === 'dark' ? 'text-[#c4b07a]/90' : 'text-gray-700';
@@ -38,99 +74,38 @@ const About = () => {
       <SectionHeading theme={theme}>About</SectionHeading>
 
       {/* Highlight banner */}
-      <div className={`text-xs p-4 rounded-xl border relative overflow-hidden ${bannerBg}`}>
-        <div className={`absolute left-0 top-3 bottom-3 w-[3px] rounded-full ${accentBar}`} />
-        <div className="space-y-2.5 pl-2">
-          <p className={`leading-relaxed ${bannerText}`}>
-            I'm an <strong className={strongColor}>ML Engineer &amp; Python Expert</strong> with dual capability in <strong className={strongColor}>data engineering</strong> and <strong className={strongColor}>full-stack AI development</strong>, with hands-on experience building <strong className={strongColor}>end-to-end AI/ML systems</strong> — from classical machine learning to production-grade{' '}
-            <strong className={strongColor}>Deep Learning pipelines</strong>,{' '}
-            <strong className={strongColor}>Computer Vision</strong> applications, and{' '}
-            <strong className={strongColor}>Generative AI</strong> solutions.
-          </p>
-          <p className={`leading-relaxed ${bannerText}`}>
-            I specialize in <strong className={strongColor}>CNNs</strong> (EfficientNet, ResNet),
-            {' '}<strong className={strongColor}>Transformers</strong> (DETR, ViT), and{' '}
-            <strong className={strongColor}>RAG pipelines</strong> using LangChain, LangGraph, and
-            Vector Databases. I take projects from research ideation all the way to{' '}
-            <strong className={strongColor}>production deployment</strong>.
-          </p>
-          <p className={`leading-relaxed ${bannerText}`}>
-            Beyond core ML, I build <strong className={strongColor}>FastAPI &amp; Flask</strong> backends
-            and <strong className={strongColor}>React.js</strong> frontends, applying best practices in
-            {' '}<strong className={strongColor}>MLOps</strong>: K-Fold CV, Optuna hyperparameter tuning,
-            Docker, and Git-based workflows. I am also actively working toward becoming a <strong className={strongColor}>Kaggle Notebook Expert</strong>.
-          </p>
+      {paragraphs.length > 0 && (
+        <div className={`text-xs p-4 rounded-xl border relative overflow-hidden ${bannerBg}`}>
+          <div className={`absolute left-0 top-3 bottom-3 w-[3px] rounded-full ${accentBar}`} />
+          <div className="space-y-2.5 pl-2">
+            {paragraphs.map((p, idx) => (
+              <p key={idx} className={`leading-relaxed ${bannerText}`}>
+                {renderBoldText(p, strongColor)}
+              </p>
+            ))}
+          </div>
         </div>
-      </div>
+      )}
 
       {/* Bento Box Grid */}
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
-        {/* Card 1: Python & Core ML Frameworks (Spans 2 cols) */}
-        <div className={`md:col-span-2 lg:col-span-2 p-3.5 rounded-xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-sm ${bentoCardBg}`}>
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="w-2 h-2 rounded-full bg-blue-500" />
-            <h3 className={`text-xs font-semibold ${cardTitle}`}>Python Expert &amp; ML Core</h3>
-          </div>
-          <p className={`text-xs leading-relaxed ${cardBody}`}>
-            Deep mastery of Python and leading ML/DL frameworks — <strong className={cardHighlight}>PyTorch</strong>, <strong className={cardHighlight}>TensorFlow</strong>, <strong className={cardHighlight}>Keras</strong>, <strong className={cardHighlight}>Scikit-learn</strong>, <strong className={cardHighlight}>OpenCV</strong>, <strong className={cardHighlight}>NumPy</strong>, and <strong className={cardHighlight}>Pandas</strong>.
-          </p>
+      {cards.length > 0 && (
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3">
+          {cards.map((card, idx) => (
+            <div
+              key={`${card.title}-${idx}`}
+              className={`${COL_SPANS[card.colSpan] || COL_SPANS[1]} p-3.5 rounded-xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-sm ${bentoCardBg}`}
+            >
+              <div className="flex items-center gap-2 mb-1.5">
+                <span className={`w-2 h-2 rounded-full ${DOT_COLORS[card.dotColor] || DOT_COLORS.blue}`} />
+                <h3 className={`text-xs font-semibold ${cardTitle}`}>{card.title}</h3>
+              </div>
+              <p className={`text-xs leading-relaxed ${cardBody}`}>
+                {renderBoldText(card.text, cardHighlight)}
+              </p>
+            </div>
+          ))}
         </div>
-
-        {/* Card 2: Deep Learning & Computer Vision */}
-        <div className={`md:col-span-1 lg:col-span-1 p-3.5 rounded-xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-sm ${bentoCardBg}`}>
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="w-2 h-2 rounded-full bg-orange-500" />
-            <h3 className={`text-xs font-semibold ${cardTitle}`}>Deep Learning &amp; CV</h3>
-          </div>
-          <p className={`text-xs leading-relaxed ${cardBody}`}>
-            Built and fine-tuned <strong className={cardHighlight}>CNNs</strong> (EfficientNet, ResNet) and <strong className={cardHighlight}>Transformers</strong> (DETR, ViT) for object detection and image classification.
-          </p>
-        </div>
-
-        {/* Card 3: RAG & Agentic Systems */}
-        <div className={`md:col-span-1 lg:col-span-1 p-3.5 rounded-xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-sm ${bentoCardBg}`}>
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="w-2 h-2 rounded-full bg-emerald-500" />
-            <h3 className={`text-xs font-semibold ${cardTitle}`}>RAG &amp; Agentic AI</h3>
-          </div>
-          <p className={`text-xs leading-relaxed ${cardBody}`}>
-            Designed production <strong className={cardHighlight}>RAG pipelines</strong> using LangChain, LangGraph, and Vector DBs for intelligent document retrieval and semantic search.
-          </p>
-        </div>
-
-        {/* Card 4: Classical Machine Learning */}
-        <div className={`md:col-span-1 lg:col-span-1 p-3.5 rounded-xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-sm ${bentoCardBg}`}>
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="w-2 h-2 rounded-full bg-violet-500" />
-            <h3 className={`text-xs font-semibold ${cardTitle}`}>Classical ML Engineering</h3>
-          </div>
-          <p className={`text-xs leading-relaxed ${cardBody}`}>
-            End-to-end implementation of regression, decision trees, ensembles (<strong className={cardHighlight}>XGBoost</strong>, AdaBoost), SVMs, clustering, and PCA.
-          </p>
-        </div>
-
-        {/* Card 5: MLOps Practices */}
-        <div className={`md:col-span-1 lg:col-span-1 p-3.5 rounded-xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-sm ${bentoCardBg}`}>
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="w-2 h-2 rounded-full bg-cyan-500" />
-            <h3 className={`text-xs font-semibold ${cardTitle}`}>MLOps &amp; Engineering</h3>
-          </div>
-          <p className={`text-xs leading-relaxed ${cardBody}`}>
-            Strong MLOps standards — K-Fold CV, Optuna hyperparameter tuning, <strong className={cardHighlight}>Docker</strong> containerization, and Git workflows.
-          </p>
-        </div>
-
-        {/* Card 6: Full-Stack AI & Data Engineering */}
-        <div className={`md:col-span-2 lg:col-span-3 p-3.5 rounded-xl border transition-all duration-300 hover:-translate-y-1 hover:shadow-sm ${bentoCardBg}`}>
-          <div className="flex items-center gap-2 mb-1.5">
-            <span className="w-2 h-2 rounded-full bg-pink-500" />
-            <h3 className={`text-xs font-semibold ${cardTitle}`}>Full-Stack AI &amp; Data Engineering</h3>
-          </div>
-          <p className={`text-xs leading-relaxed ${cardBody}`}>
-            Dual capability bridging <strong className={cardHighlight}>FastAPI &amp; Flask</strong> backends with <strong className={cardHighlight}>React.js</strong> frontends and automated data pipelines for scalable AI product development.
-          </p>
-        </div>
-      </div>
+      )}
     </section>
   );
 };

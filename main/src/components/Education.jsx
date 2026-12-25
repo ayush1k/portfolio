@@ -1,46 +1,12 @@
 import React, { useContext } from 'react';
 import { ThemeContext } from '../context/ThemeContext';
-import ietLogo from '../assets/iet-logo.jpeg';
-import reckLogo from '../assets/reck-logo.jpeg';
-import stXaviersLogo from '../assets/st-xaviers-logo.png';
-
-const educationData = [
-  {
-    id: 1,
-    institution: 'Institute of Engineering and Technology, Lucknow',
-    logo: ietLogo,
-    degree: 'Master of Technology - MTech, Artificial Intelligence and Data Science',
-    period: 'Aug 2025 – Oct 2027',
-    location: '',
-    grade: '',
-    highlights: [],
-  },
-  {
-    id: 2,
-    institution: 'Rajkiya Engineering College, Kannauj',
-    logo: reckLogo,
-    degree: 'Bachelor of Technology - BTech, CSE',
-    period: 'Nov 2021 – 2025',
-    location: '',
-    grade: '',
-    highlights: [
-      'This is where I learned the skills of engineering, leadership, and analytical problem solving.',
-    ],
-  },
-  {
-    id: 3,
-    institution: "St. Xavier's High School, Varanasi",
-    logo: stXaviersLogo,
-    degree: 'PCM+CS',
-    period: 'Apr 2006 – Mar 2020',
-    location: '',
-    grade: 'XII: 76.6% · X: 80.4%',
-    highlights: [],
-  },
-];
+import { PortfolioContext } from '../context/PortfolioContext';
+import { resolveLogo } from '../utils/logoMap';
 
 const Education = () => {
   const { theme } = useContext(ThemeContext);
+  const { portfolio } = useContext(PortfolioContext);
+  const educationData = Array.isArray(portfolio.education) ? portfolio.education : [];
 
   const headingColor = theme === 'dark' ? 'text-[#e8e6e1]'  : 'text-gray-800';
   const instColor    = theme === 'dark' ? 'text-[#e8e6e1]'  : 'text-gray-900';
@@ -71,48 +37,51 @@ const Education = () => {
         {/* Vertical Timeline Line */}
         <div className={`absolute left-4 sm:left-4 top-3 bottom-3 w-[2px] rounded-full ${timelineLine}`} />
 
-        {educationData.map((entry) => (
-          <div key={entry.id} className="relative group">
-            {/* Timeline Node Logo */}
-            <div className="absolute -left-6 sm:-left-7 top-1 z-10">
-              {entry.logo ? (
-                <img
-                  src={entry.logo}
-                  alt={`${entry.institution} logo`}
-                  className={`w-8 h-8 rounded-full object-contain bg-white p-0.5 border shadow-xs transition-all duration-300 group-hover:scale-110 ${nodeBorder}`}
-                  style={{ imageRendering: 'high-quality' }}
-                />
-              ) : (
-                <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border shadow-xs transition-all duration-300 group-hover:scale-110 ${nodeBorder} ${logoFallback}`}>
-                  {entry.institution.charAt(0)}
-                </div>
-              )}
-            </div>
-
-            {/* Content Card Block */}
-            <div className={`p-3.5 rounded-xl border transition-all duration-300 group-hover:translate-x-1.5 ${cardBg}`}>
-              <h3 className={`text-xs font-bold tracking-tight ${instColor}`}>{entry.institution}</h3>
-              <h4 className={`text-xs font-semibold mt-0.5 ${degreeColor}`}>{entry.degree}</h4>
-              
-              <div className="flex flex-wrap items-center justify-between gap-x-2 mt-1">
-                <span className={`text-[11px] font-medium ${metaColor}`}>{entry.period}</span>
-                {entry.grade && <span className={`text-[11px] font-semibold ${metaColor}`}>{entry.grade}</span>}
+        {educationData.map((entry) => {
+          const logoSrc = resolveLogo(entry.logo);
+          return (
+            <div key={entry.id} className="relative group">
+              {/* Timeline Node Logo */}
+              <div className="absolute -left-6 sm:-left-7 top-1 z-10">
+                {logoSrc ? (
+                  <img
+                    src={logoSrc}
+                    alt={`${entry.institution} logo`}
+                    className={`w-8 h-8 rounded-full object-contain bg-white p-0.5 border shadow-xs transition-all duration-300 group-hover:scale-110 ${nodeBorder}`}
+                    style={{ imageRendering: 'high-quality' }}
+                  />
+                ) : (
+                  <div className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-bold border shadow-xs transition-all duration-300 group-hover:scale-110 ${nodeBorder} ${logoFallback}`}>
+                    {entry.institution.charAt(0)}
+                  </div>
+                )}
               </div>
 
-              {/* Highlights */}
-              {entry.highlights && entry.highlights.length > 0 && (
-                <ul className="mt-2 space-y-1.5">
-                  {entry.highlights.map((h, i) => (
-                    <li key={i} className="flex items-start gap-2">
-                      <span className={`w-1 h-1 rounded-full flex-shrink-0 mt-1.5 ${dotColor}`} />
-                      <span className={`text-xs leading-relaxed ${bulletText}`}>{h}</span>
-                    </li>
-                  ))}
-                </ul>
-              )}
+              {/* Content Card Block */}
+              <div className={`p-3.5 rounded-xl border transition-all duration-300 group-hover:translate-x-1.5 ${cardBg}`}>
+                <h3 className={`text-xs font-bold tracking-tight ${instColor}`}>{entry.institution}</h3>
+                <h4 className={`text-xs font-semibold mt-0.5 ${degreeColor}`}>{entry.degree}</h4>
+
+                <div className="flex flex-wrap items-center justify-between gap-x-2 mt-1">
+                  <span className={`text-[11px] font-medium ${metaColor}`}>{entry.period}</span>
+                  {entry.grade && <span className={`text-[11px] font-semibold ${metaColor}`}>{entry.grade}</span>}
+                </div>
+
+                {/* Highlights */}
+                {entry.highlights && entry.highlights.length > 0 && (
+                  <ul className="mt-2 space-y-1.5">
+                    {entry.highlights.map((h, i) => (
+                      <li key={i} className="flex items-start gap-2">
+                        <span className={`w-1 h-1 rounded-full flex-shrink-0 mt-1.5 ${dotColor}`} />
+                        <span className={`text-xs leading-relaxed ${bulletText}`}>{h}</span>
+                      </li>
+                    ))}
+                  </ul>
+                )}
+              </div>
             </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </section>
   );

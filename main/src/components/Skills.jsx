@@ -1,64 +1,7 @@
 import React, { useContext } from 'react';
 import { motion } from 'framer-motion';
 import { ThemeContext } from '../context/ThemeContext';
-
-const skillCategories = [
-  {
-    label: 'Core AI & Deep Learning',
-    color: 'text-blue-500',
-    skills: [
-      'PyTorch',
-      'TensorFlow',
-      'CNNs',
-      'Transformers',
-      'Transfer Learning',
-      'k-Nearest Neighbor',
-      'Random Forest',
-      'Logistic Regression',
-      'Decision Trees',
-      'Support Vector Machines',
-    ],
-  },
-  {
-    label: 'GenAI & LLMs',
-    color: 'text-emerald-500',
-    skills: [
-      'RAG Pipelines',
-      'LangGraph',
-      'GLM 4.7 (Nvidia NIM API)',
-      'Gemini CLI',
-      'Vector Databases',
-    ],
-  },
-  {
-    label: 'Web & Full-Stack',
-    color: 'text-violet-500',
-    skills: [
-      'HTML',
-      'CSS',
-      'Tailwind CSS',
-      'JavaScript',
-      'TypeScript',
-      'React JS',
-      'Next JS',
-      'Node JS',
-      'Express JS',
-      'Framer Motion',
-    ],
-  },
-  {
-    label: 'Engineering & Tools',
-    color: 'text-orange-500',
-    skills: [
-      'Git',
-      'GitHub',
-      'Postman',
-      'Notion',
-      'Figma',
-      'Google Colab',
-    ],
-  },
-];
+import { PortfolioContext } from '../context/PortfolioContext';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -77,6 +20,8 @@ const cardVariants = {
 
 const Skills = () => {
   const { theme } = useContext(ThemeContext);
+  const { portfolio } = useContext(PortfolioContext);
+  const skillCategories = Array.isArray(portfolio.skills) ? portfolio.skills : [];
 
   const headingColor  = theme === 'dark' ? 'text-[#e8e6e1]'  : 'text-gray-800';
   const divider       = theme === 'dark' ? 'border-[#2a2a28]' : 'border-gray-200';

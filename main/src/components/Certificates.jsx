@@ -1,43 +1,11 @@
 import React, { useContext } from 'react';
 import { ThemeContext } from '../context/ThemeContext';
-
-const certificatesData = [
-  {
-    id: 1,
-    title: 'OCI 2025 Certified Data Science Professional',
-    issuer: 'Oracle Cloud Infrastructure',
-    date: '2025',
-    credentialUrl: null,
-    skills: ['Data Science', 'OCI', 'Machine Learning'],
-  },
-  {
-    id: 2,
-    title: 'Machine Learning Engineer Learning Path',
-    issuer: 'Google Cloud Skills Boost',
-    date: '2025',
-    credentialUrl: null,
-    skills: ['Machine Learning', 'Google Cloud', 'MLOps'],
-  },
-  {
-    id: 3,
-    title: 'Summer Analytics 2025',
-    issuer: 'IIT Guwahati',
-    date: '2025',
-    credentialUrl: null,
-    skills: ['Data Analysis', 'Python', 'Machine Learning'],
-  },
-  {
-    id: 4,
-    title: 'Passed LinkedIn Python Assessment',
-    issuer: 'LinkedIn',
-    date: '2025',
-    credentialUrl: null,
-    skills: ['Python'],
-  },
-];
+import { PortfolioContext } from '../context/PortfolioContext';
 
 const Certificates = () => {
   const { theme } = useContext(ThemeContext);
+  const { portfolio } = useContext(PortfolioContext);
+  const certificatesData = Array.isArray(portfolio.certificates) ? portfolio.certificates : [];
 
   const headingColor = theme === 'dark' ? 'text-[#e8e6e1]'  : 'text-gray-800';
   const titleColor   = theme === 'dark' ? 'text-[#5b9bd5]'  : 'text-[#179cf0]';

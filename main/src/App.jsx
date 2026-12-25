@@ -11,8 +11,10 @@ import Education from './components/Education';
 import Certificates from './components/Certificates';
 import Contact from './components/Contact';
 import { ThemeProvider, ThemeContext } from './context/ThemeContext';
+import { PortfolioProvider } from './context/PortfolioContext';
 import ChatbotWidget from './components/ChatbotWidget';
 import ChatbotPage, { getBackendUrl } from './components/ChatbotPage';
+import AdminPage from './components/AdminPage';
 
 const containerVariants = {
   hidden: { opacity: 0 },
@@ -40,8 +42,19 @@ const itemVariants = {
 const AppInner = () => {
   const { theme } = useContext(ThemeContext);
   const [currentPage, setCurrentPage] = useState('home');
+  const [isAdminRoute, setIsAdminRoute] = useState(
+    () => window.location.pathname === '/admin' || window.location.pathname === '/admin/'
+  );
   const isManualScrollingRef = useRef(false);
   const manualScrollTimerRef = useRef(null);
+
+  useEffect(() => {
+    const onPopState = () => {
+      setIsAdminRoute(window.location.pathname === '/admin' || window.location.pathname === '/admin/');
+    };
+    window.addEventListener('popstate', onPopState);
+    return () => window.removeEventListener('popstate', onPopState);
+  }, []);
 
   useEffect(() => {
     // Non-blocking wake up call to the backend on initial load
@@ -127,6 +140,17 @@ const AppInner = () => {
     ? 'bg-[#1a1a18] border-[#2a2a28]/40 shadow-2xl shadow-black/50 shadow-inner'
     : 'bg-white border-gray-200/60 shadow-2xl shadow-black/5 shadow-inner';
 
+  if (isAdminRoute) {
+    return (
+      <AdminPage
+        onExit={() => {
+          window.history.pushState({}, '', '/');
+          setIsAdminRoute(false);
+        }}
+      />
+    );
+  }
+
   return (
     <div className={`min-h-screen antialiased ${pageBg}`}>
       <Navbar setCurrentPage={scrollToSection} currentPage={currentPage} />
@@ -209,7 +233,9 @@ const AppInner = () => {
 
 const App = () => (
   <ThemeProvider>
-    <AppInner />
+    <PortfolioProvider>
+      <AppInner />
+    </PortfolioProvider>
   </ThemeProvider>
 );
 

@@ -24,6 +24,7 @@ import uvicorn
 
 from retriever import retrieve_context
 from llm_engine import generate_answer
+from admin import router as admin_router
 
 # Locate compiled frontend assets (in Docker: /app/static; local: ../main/dist)
 BASE_DIR = Path(__file__).resolve().parent
@@ -56,6 +57,10 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+# Register Portfolio & Admin API routes (before the SPA catch-all route)
+app.include_router(admin_router)
 
 
 # ---------------------------------------------------------------------------
