@@ -2,22 +2,35 @@
 
 <!-- This file covers all of Ayush's internships, work experience, research positions, and teaching roles. -->
 
-## Research Intern - Deep Learning — IIT Roorkee (Mar 2026 – Present)
-* **Type:** Research Internship (current/ongoing)
-* **Research Focus:** Conducting ongoing deep learning research focused on advanced computer vision architectures.
-* **Responsibilities:** Exploring novel techniques for feature extraction and state-of-the-art model optimization.
+## Research Intern — IIT Roorkee (Mar 2026 – Jul 2026)
+* **Type:** Research Internship (completed)
+* **Contribution:** Assisted in developing the **OpenCV** video processing pipeline for an ongoing real-time deep learning and computer vision road pothole detection research project.
+* **Confidentiality Note:** Specific model architectures, datasets, and evaluation benchmarks are intentionally withheld because the research manuscript is unpublished.
 
-## Teaching Assistant — IET Lucknow (Jan 2026 – Present)
+---
+
+## Teaching Assistant — IET Lucknow (Aug 2025 – Present)
 * **Type:** Teaching Role (current/ongoing)
-* **Course Coverage:** Conducted laboratory sessions and led practicals for **ICS 453** (Object-Oriented Programming using Python) and **ICS 452** (Object-Oriented Programming using Java) for 80+ students.
-* **Responsibilities:** Mentored students on software design patterns, inheritance, polymorphism, multithreading, exception handling, and code compliance in both languages. Prepared instructional slide content and built interactive Google Colab code examples for technical foundations courses. Graded programming assignments and gave custom debugging feedback.
+* **Overview:** Graduate Teaching Assistant supervising and mentoring **75–80+ undergraduate students** across programming labs, software engineering, and machine learning project courses.
 
-## Teaching Assistant — IET Lucknow (Aug 2025 – Dec 2025)
-* **Type:** Teaching Role (completed)
-* **Course Coverage:** Mentored and supervised students during their **ICS 354** (Mini Project) course.
-* **Responsibilities:** Guided undergraduate groups across project lifecycles in Web/Software, Mobile, and Machine Learning domains. Consulted on database design, framework selections, and clean coding conventions.
+### Laboratory Instruction & Curriculum Support (Jan 2026 – Present)
+* **Courses:** **ICS 453** (Object-Oriented Programming using Python) and **ICS 452** (Object-Oriented Programming using Java) for 80+ students.
+* **Responsibilities:**
+  - Conducted laboratory sessions and practicals covering object-oriented design patterns, inheritance, polymorphism, multithreading, exception handling, and code compliance.
+  - Prepared instructional slide decks and built interactive **Google Colab** notebooks for technical foundations courses.
+  - Graded programming assignments and delivered individualized code reviews and debugging feedback.
+
+### Project & Machine Learning Supervision (Aug 2025 – Dec 2025)
+* **Course:** **ICS 354** (Mini Project).
+* **Responsibilities:**
+  - Supervised undergraduate teams across Machine Learning and full-stack software development lifecycles, including code reviews, debugging, database design, and framework selection.
+  - Mentored students on **CNNs, SVMs, and ensemble methods** using **PyTorch** and **Scikit-learn**.
+
+---
 
 ## Python Intern — Infosys Springboard (Sep 2025 – Nov 2025)
 * **Type:** Industry Internship (completed)
-* **NLP Pipeline Engineering:** Engineered parallelized NLP pipelines for text classification, sentiment analysis, and anomaly detection.
-* **Performance Achievements:** Built a multi-threaded parallel execution model using Python's `ThreadPoolExecutor`, reducing average text inference time by 60% and achieving 92% sentiment classification accuracy.
+* **Project Repository:** [Python Parallel Text Handling Processor (GitHub)](https://github.com/ayush1k/Python-Parallel-Text-Handling-Processor)
+* **Pipeline Engineering:** Built a modular Python text-processing and compliance-scoring pipeline using `ThreadPoolExecutor` for concurrent chunk scoring across **10,000+ text chunks** and **100+ configurable rules** (keyword, phrase, regex, length, and casing evaluators) at ~100 chunks/second.
+* **Storage & Deduplication:** Implemented **SHA-256 hash-based deduplication** backed by an indexed **SQLite** database, along with a frequency-based automatic rule suggestion module.
+* **Dashboard & Reporting:** Developed an interactive **Streamlit** dashboard supporting live pipeline execution, keyword/regex search, **Plotly/Matplotlib** analytics, CSV export, automated **ReportLab PDF** reports, and optional SMTP email summaries.

@@ -1,41 +1,40 @@
 # About Ayush Kumar
 
-I am an ML Engineer and Data Scientist specializing in Deep Learning, Computer Vision, and NLP. I am currently pursuing my M.Tech in Artificial Intelligence and Data Science (2025–2027) at the Institute of Engineering and Technology (IET) Lucknow, where I maintain a CPI of 8.4/10. I hold a B.Tech in Computer Science from Rajkiya Engineering College (REC) Kannauj (2021–2025) with a CGPA of 7.1/10.
+I am an M.Tech candidate in **Artificial Intelligence and Data Science** (2025 – May 2027, Expected) at the **Institute of Engineering and Technology (IET) Lucknow**, maintaining a **CPI of 8.9/10**, and I hold a B.Tech in Computer Science from **Rajkiya Engineering College (REC) Kannauj** (2021–2025, **CGPA: 7.1/10**). I specialize in **Machine Learning, Deep Learning, Computer Vision, and Generative AI** (agentic workflows and diffusion modeling).
 
-Based in Varanasi, Uttar Pradesh, India, my professional focus is building production-grade, end-to-end Machine Learning pipelines. Rather than just training models with `.fit()`, I design structured pipelines incorporating data ingestion, model optimization, API deployment, and containerization.
+Based in Varanasi, Uttar Pradesh, India (currently studying and serving as a Teaching Assistant in Lucknow), my focus is engineering reliable, end-to-end AI systems—spanning data preparation, parameter-efficient fine-tuning, deterministic output evaluation, API development, and containerized cloud deployment.
 
-### Core Credentials
-- **GATE 2025 Qualified**
-- **Google Cloud Arcade Facilitator (Cohort 1 & Cohort 2, 2025)**
+## Availability & Target Roles
+- **Status:** Available immediately for **remote internship roles**.
+- **Target Domains:** Machine Learning, Deep Learning, Computer Vision, Generative AI, and Agentic AI Engineering.
+
+## Core Credentials & Certifications
+- **Oracle Certified Agentic AI Foundations Associate (1Z0-1157-26)**
 - **Oracle Cloud Infrastructure 2025 Certified Data Science Professional**
+- **GATE 2025 Qualified**
+- **Summer Analytics 2025** — IIT Guwahati
+- **Google Cloud Arcade Facilitator** (Cohort 1 & Cohort 2, 2025)
+- **Prompt Design in Vertex AI** — Google Cloud
 
-### Technical Skills
-- **Deep Learning & Computer Vision:** CNNs (EfficientNet, ResNet), Transformers (DETR, ViT), Transfer Learning, and model fine-tuning.
-- **Natural Language Processing & GenAI:** Large Language Models (LLMs), RAG (Retrieval-Augmented Generation), LangChain, and multi-agent systems via LangGraph.
-- **Ensemble & Tabular ML:** Random Forest, Gradient Boosting, XGBoost, AdaBoost, and SVMs.
-- **MLOps & Backend Engineering:** FastAPI, Flask, Docker, Node.js, SQL, and Vector Databases.
-- **Model Optimization:** K-Fold Cross Validation, Optuna, and Hyperparameter tuning.
+## Technical Skills
+- **Programming:** Python, JavaScript, SQL, C
+- **Generative AI & LLMs:** LangGraph, LangChain, Model Context Protocol (MCP), RAG (Retrieval-Augmented Generation), Agentic Workflows, Stable Diffusion, PEFT/LoRA, Hugging Face (Transformers, Diffusers, Accelerate)
+- **Deep Learning & Computer Vision:** PyTorch, TensorFlow, Keras, OpenCV, CNNs (EfficientNet, ResNet), Vision Transformers (DETR, ViT), Object Detection, Transfer Learning, Fine-Tuning
+- **Classical ML & Optimization:** Scikit-learn, XGBoost, Gradient Boosting, AdaBoost, K-Fold Cross-Validation, Hyperparameter Tuning (Optuna, Grid/Random Search)
+- **Data, Backend & MLOps:** NumPy, Pandas, Matplotlib, Seaborn, Plotly, FastAPI, Node.js, Streamlit, Docker, SQLite, Vector Databases, Git, Jupyter
 
-### Certifications & Coursework
-- **Prompt Design in Vertex AI** (Google Cloud)
-- **Introduction to Generative AI** (Google Cloud)
-- **Summer Analytics 2025** (IIT Guwahati)
-- **Database Management System Part-2**
-- **High Impact Presentations**
-- **Ode To Code**
-- **LinkedIn Python Assessment** (Certified Expert)
-
-### Academic Journey
-- **M.Tech in AI & Data Science** (2025–2027) | IET Lucknow
-- **B.Tech in Computer Science** (2021–2025) | REC Kannauj
+## Academic Journey
+- **M.Tech in AI & Data Science** (2025 – May 2027, Expected) | IET Lucknow | CPI: 8.9/10
+- **B.Tech in Computer Science** (2021–2025) | REC Kannauj | CGPA: 7.1/10
 - **High School Education (PCM + CS)** (2006–2020) | St. Xavier's High School, India
 
-### Leadership & Activities
-- **Training & Placement (T&P) Coordinator (REC Kannauj, 2023–25):** Managed training and placement website, social media presence, and coordinated 5+ campus placement drives for over 200+ candidates, achieving a 15% increase in total placement offers.
+## Leadership & Activities
+- **Training & Placement (T&P) Coordinator (REC Kannauj, 2023–2025):** Managed the placement portal and outreach, and coordinated 5+ campus placement drives for 200+ candidates, contributing to a 15% increase in total placement offers.
 
-### Professional Profiles & Contact
+## Professional Profiles & Contact
 - **Email:** ayushkumar47834@gmail.com
 - **Phone:** +91 8318530390
+- **Portfolio:** [ayush-portfolio-smx6.onrender.com](https://ayush-portfolio-smx6.onrender.com/)
 - **LinkedIn:** [linkedin.com/in/ayushhhhhh](https://www.linkedin.com/in/ayushhhhhh/)
 - **GitHub:** [github.com/ayush1k](https://github.com/ayush1k)
 - **Kaggle:** [kaggle.com/ayush1k](https://www.kaggle.com/ayush1k)

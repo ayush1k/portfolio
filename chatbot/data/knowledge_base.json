@@ -1,146 +1,154 @@
 [
   {
-    "text": "# About Ayush Kumar",
+    "text": "# About Ayush Kumar\nI am an M.Tech candidate in **Artificial Intelligence and Data Science** (2025 – May 2027, Expected) at the **Institute of Engineering and Technology (IET) Lucknow**, maintaining a **CPI of 8.9/10**, and I hold a B.Tech in Computer Science from **Rajkiya Engineering College (REC) Kannauj** (2021–2025, **CGPA: 7.1/10**). I specialize in **Machine Learning, Deep Learning, Computer Vision, and Generative AI** (agentic workflows and diffusion modeling). Based in Varanasi, Uttar Pradesh, India (currently studying and serving as a Teaching Assistant in Lucknow), my focus is engineering reliable, end-to-end AI systems—spanning data preparation, parameter-efficient fine-tuning, deterministic output evaluation, API development, and containerized cloud deployment.",
     "source": "about"
   },
   {
-    "text": "I am an ML Engineer and Data Scientist specializing in Deep Learning, Computer Vision, and NLP. I am currently pursuing my M.Tech in Artificial Intelligence and Data Science (2025–2027) at the Institute of Engineering and Technology (IET) Lucknow, where I maintain a CPI of 8.4/10. I hold a B.Tech in Computer Science from Rajkiya Engineering College (REC) Kannauj (2021–2025) with a CGPA of 7.1/10.",
+    "text": "## Availability & Target Roles\n- **Status:** Available immediately for **remote internship roles**.\n- **Target Domains:** Machine Learning, Deep Learning, Computer Vision, Generative AI, and Agentic AI Engineering.",
     "source": "about"
   },
   {
-    "text": "Based in Varanasi, Uttar Pradesh, India, my professional focus is building production-grade, end-to-end Machine Learning pipelines. Rather than just training models with `.fit()`, I design structured pipelines incorporating data ingestion, model optimization, API deployment, and containerization.",
+    "text": "## Core Credentials & Certifications\n- **Oracle Certified Agentic AI Foundations Associate (1Z0-1157-26)**\n- **Oracle Cloud Infrastructure 2025 Certified Data Science Professional**\n- **GATE 2025 Qualified**\n- **Summer Analytics 2025** — IIT Guwahati\n- **Google Cloud Arcade Facilitator** (Cohort 1 & Cohort 2, 2025)\n- **Prompt Design in Vertex AI** — Google Cloud",
     "source": "about"
   },
   {
-    "text": "### Core Credentials\n- **GATE 2025 Qualified**\n- **Google Cloud Arcade Facilitator (Cohort 1 & Cohort 2, 2025)**\n- **Oracle Cloud Infrastructure 2025 Certified Data Science Professional**",
+    "text": "## Technical Skills\n- **Programming:** Python, JavaScript, SQL, C\n- **Generative AI & LLMs:** LangGraph, LangChain, Model Context Protocol (MCP), RAG (Retrieval-Augmented Generation), Agentic Workflows, Stable Diffusion, PEFT/LoRA, Hugging Face (Transformers, Diffusers, Accelerate)\n- **Deep Learning & Computer Vision:** PyTorch, TensorFlow, Keras, OpenCV, CNNs (EfficientNet, ResNet), Vision Transformers (DETR, ViT), Object Detection, Transfer Learning, Fine-Tuning\n- **Classical ML & Optimization:** Scikit-learn, XGBoost, Gradient Boosting, AdaBoost, K-Fold Cross-Validation, Hyperparameter Tuning (Optuna, Grid/Random Search)\n- **Data, Backend & MLOps:** NumPy, Pandas, Matplotlib, Seaborn, Plotly, FastAPI, Node.js, Streamlit, Docker, SQLite, Vector Databases, Git, Jupyter",
     "source": "about"
   },
   {
-    "text": "### Technical Skills\n- **Deep Learning & Computer Vision:** CNNs (EfficientNet, ResNet), Transformers (DETR, ViT), Transfer Learning, and model fine-tuning.\n- **Natural Language Processing & GenAI:** Large Language Models (LLMs), RAG (Retrieval-Augmented Generation), LangChain, and multi-agent systems via LangGraph.\n- **Ensemble & Tabular ML:** Random Forest, Gradient Boosting, XGBoost, AdaBoost, and SVMs.\n- **MLOps & Backend Engineering:** FastAPI, Flask, Docker, Node.js, SQL, and Vector Databases.\n- **Model Optimization:** K-Fold Cross Validation, Optuna, and Hyperparameter tuning.",
+    "text": "## Academic Journey\n- **M.Tech in AI & Data Science** (2025 – May 2027, Expected) | IET Lucknow | CPI: 8.9/10\n- **B.Tech in Computer Science** (2021–2025) | REC Kannauj | CGPA: 7.1/10\n- **High School Education (PCM + CS)** (2006–2020) | St. Xavier's High School, India",
     "source": "about"
   },
   {
-    "text": "### Certifications & Coursework\n- **Prompt Design in Vertex AI** (Google Cloud)\n- **Introduction to Generative AI** (Google Cloud)\n- **Summer Analytics 2025** (IIT Guwahati)\n- **Database Management System Part-2**\n- **High Impact Presentations**\n- **Ode To Code**\n- **LinkedIn Python Assessment** (Certified Expert)",
+    "text": "## Leadership & Activities\n- **Training & Placement (T&P) Coordinator (REC Kannauj, 2023–2025):** Managed the placement portal and outreach, and coordinated 5+ campus placement drives for 200+ candidates, contributing to a 15% increase in total placement offers.",
     "source": "about"
   },
   {
-    "text": "### Academic Journey\n- **M.Tech in AI & Data Science** (2025–2027) | IET Lucknow\n- **B.Tech in Computer Science** (2021–2025) | REC Kannauj\n- **High School Education (PCM + CS)** (2006–2020) | St. Xavier's High School, India",
+    "text": "## Professional Profiles & Contact\n- **Email:** ayushkumar47834@gmail.com\n- **Phone:** +91 8318530390\n- **Portfolio:** [ayush-portfolio-smx6.onrender.com](https://ayush-portfolio-smx6.onrender.com/)\n- **LinkedIn:** [linkedin.com/in/ayushhhhhh](https://www.linkedin.com/in/ayushhhhhh/)\n- **GitHub:** [github.com/ayush1k](https://github.com/ayush1k)\n- **Kaggle:** [kaggle.com/ayush1k](https://kaggle.com/ayush1k)\n- **Instagram:** [instagram.com/http_ayush](https://www.instagram.com/http_ayush/)",
     "source": "about"
   },
   {
-    "text": "### Leadership & Activities\n- **Training & Placement (T&P) Coordinator (REC Kannauj, 2023–25):** Managed training and placement website, social media presence, and coordinated 5+ campus placement drives for over 200+ candidates, achieving a 15% increase in total placement offers.",
-    "source": "about"
-  },
-  {
-    "text": "### Professional Profiles & Contact\n- **Email:** ayushkumar47834@gmail.com\n- **Phone:** +91 8318530390\n- **LinkedIn:** [linkedin.com/in/ayushhhhhh](https://www.linkedin.com/in/ayushhhhhh/)\n- **GitHub:** [github.com/ayush1k](https://github.com/ayush1k)\n- **Kaggle:** [kaggle.com/ayush1k](https://www.kaggle.com/ayush1k)\n- **Instagram:** [instagram.com/http_ayush](https://www.instagram.com/http_ayush/)",
-    "source": "about"
-  },
-  {
-    "text": "# Experience",
+    "text": "## Research Intern — IIT Roorkee (Mar 2026 – Jul 2026)\n* **Type:** Research Internship (completed)\n* **Contribution:** Assisted in developing the **OpenCV** video processing pipeline for an ongoing real-time deep learning and computer vision road pothole detection research project.\n* **Confidentiality Note:** Specific model architectures, datasets, and evaluation benchmarks are intentionally withheld because the research manuscript is unpublished.",
     "source": "experience"
   },
   {
-    "text": "## Research Intern - Deep Learning — IIT Roorkee (Mar 2026 – Present)\n* **Research Focus:** Conducting ongoing deep learning research focused on advanced computer vision architectures.\n* **Responsibilities:** Exploring novel techniques for feature extraction and state-of-the-art model optimization.",
+    "text": "## Teaching Assistant — IET Lucknow (Jan 2026 – Present)\n* **Type:** Teaching Role (current/ongoing)\n* **Courses:** **ICS 453** (Object-Oriented Programming using Python) and **ICS 452** (Object-Oriented Programming using Java) for 80+ undergraduate students.\n* **Responsibilities:** Conducted laboratory sessions and practicals covering object-oriented design patterns, inheritance, polymorphism, multithreading, exception handling, and code compliance. Prepared instructional slide decks and built interactive **Google Colab** notebooks for technical foundations courses. Graded programming assignments and delivered individualized code reviews and debugging feedback.",
     "source": "experience"
   },
   {
-    "text": "## Teaching Assistant — IET Lucknow (Jan 2026 – Present)\n* **Course Coverage:** Conducted laboratory sessions and led practicals for **ICS 453** (Object-Oriented Programming using Python) and **ICS 452** (Object-Oriented Programming using Java) for 80+ students.\n* **Responsibilities:** Mentored students on software design patterns, inheritance, polymorphism, multithreading, exception handling, and code compliance in both languages. Prepared instructional slide content and built interactive Google Colab code examples for technical foundations courses. Graded programming assignments and gave custom debugging feedback.",
+    "text": "## Teaching Assistant — IET Lucknow (Aug 2025 – Dec 2025)\n* **Type:** Teaching Role (completed; continuing as TA)\n* **Course:** **ICS 354** (Mini Project) for 75+ undergraduate students.\n* **Responsibilities:** Supervised undergraduate teams across Machine Learning and full-stack software development lifecycles, including code reviews, debugging, database design, and framework selection. Mentored students on **CNNs, SVMs, and ensemble methods** using **PyTorch** and **Scikit-learn**.",
     "source": "experience"
   },
   {
-    "text": "## Teaching Assistant — IET Lucknow (Aug 2025 – Dec 2025)\n* **Course Coverage:** Mentored and supervised students during their **ICS 354** (Mini Project) course.\n* **Responsibilities:** Guided undergraduate groups across project lifecycles in Web/Software, Mobile, and Machine Learning domains. Consulted on database design, framework selections, and clean coding conventions.",
+    "text": "## Python Intern — Infosys Springboard (Sep 2025 – Nov 2025)\n* **Type:** Industry Internship (completed)\n* **Project Repository:** [Python Parallel Text Handling Processor (GitHub)](https://github.com/ayush1k/Python-Parallel-Text-Handling-Processor)\n* **Pipeline Engineering:** Built a modular Python text-processing and compliance-scoring pipeline using `ThreadPoolExecutor` for concurrent chunk scoring across **10,000+ text chunks** and **100+ configurable rules** (keyword, phrase, regex, length, and casing evaluators) at ~100 chunks/second.\n* **Storage & Deduplication:** Implemented **SHA-256 hash-based deduplication** backed by an indexed **SQLite** database, along with a frequency-based automatic rule suggestion module.\n* **Dashboard & Reporting:** Developed an interactive **Streamlit** dashboard supporting live pipeline execution, keyword/regex search, **Plotly/Matplotlib** analytics, CSV export, automated **ReportLab PDF** reports, and optional SMTP email summaries.",
     "source": "experience"
   },
   {
-    "text": "## Python Intern — Infosys Springboard (Sep 2025 – Nov 2025)\n* **NLP Pipeline Engineering:** Engineered parallelized NLP pipelines for text classification, sentiment analysis, and anomaly detection.\n* **Performance Achievements:** Built a multi-threaded parallel execution model using Python's `ThreadPoolExecutor`, reducing average text inference time by 60% and achieving 92% sentiment classification accuracy.",
+    "text": "## Cybersecurity Intern — C-DAC, Noida (Jul 2024 – Sep 2024)\n* **Type:** Earlier Internship (completed)\n* **Ethical Hacking & Penetration Testing:** Gained hands-on experience in ethical hacking and vulnerability assessment.\n* **Virtual Environment Workflow:** Conducted penetration testing using cybersecurity tools inside secure virtual machines hosted by C-DAC, accessing endpoints via Remote Desktop Protocol (RDP).",
     "source": "experience"
   },
   {
-    "text": "## Cybersecurity Intern — C-DAC, Noida (Jul 2024 – Sep 2024)\n* **Ethical Hacking & Penetration Testing:** Gained hands-on experience in ethical hacking and vulnerability assessment. \n* **Virtual Environment Workflow:** Conducted penetration testing using advanced cybersecurity tools inside secure virtual machines hosted by C-DAC, accessing endpoints via Remote Desktop Protocol (RDP).",
-    "source": "experience"
-  },
-  {
-    "text": "## Web Development & Designing Intern — Oasis Infobyte (Jun 2024 – Jul 2024)\n* **Frontend Engineering:** Developed and deployed responsive website layouts and interactive frontend applications.\n* **Tooling & Skills:** Utilized HTML, CSS, JavaScript, and UI design systems, strengthening core frontend styling and interactive design workflows.",
-    "source": "experience"
-  },
-  {
-    "text": "# Frequently Asked Questions",
+    "text": "### Are you open to internship opportunities right now?\nYes. I am **available immediately for remote internship roles** in **Machine Learning, Deep Learning, Computer Vision, Generative AI, and Agentic AI Engineering**. I am particularly interested in teams where I can build, evaluate, and ship end-to-end AI pipelines rather than working only on isolated notebooks.",
     "source": "faq"
   },
   {
-    "text": "**What is your preferred development stack?**\nMy preferred stack consists of Python, LangChain, FastAPI, PyTorch, React, Streamlit, and the Hugging Face Hub. I use React for production UI design, Streamlit for rapid machine learning prototyping, and FastAPI to build modular, clean endpoints. Additionally, I leverage developer tools like the Antigravity CLI to speed up my coding and system integration workflows.",
+    "text": "### What is your academic timeline, and can you work across different time zones?\nI am currently in the final year of my **M.Tech in AI & Data Science** at **IET Lucknow** (CPI: 8.9/10, expected graduation **May 2027**). Because my coursework phase is winding down into thesis research, I have the flexibility to commit to a remote internship immediately and am comfortable working across Indian or overlapping US/global time zones (such as 12:30 PM IST onwards).",
     "source": "faq"
   },
   {
-    "text": "**How do you handle GPU/VRAM hardware constraints when training models?**\nAs an M.Tech student, local computational power is often a bottleneck. I bypass local hardware memory limits by training my deep learning models in cloud compute environments, specifically leveraging Google Colab and Kaggle. For larger generative AI applications, I combine these environments with API-based inference pipelines, allowing me to build robust applications without being constrained by local hardware limitations.",
+    "text": "### What is your preferred development stack?\nMy core stack centers on **Python, PyTorch, LangGraph, LangChain, Hugging Face (Transformers, Diffusers, PEFT, Accelerate), OpenCV, and Scikit-learn**. For building services, tools, and interactive demos around ML models, I use **FastAPI**, **Node.js (JavaScript)**—especially for custom **Model Context Protocol (MCP)** servers—**Streamlit**, **SQLite**, and **Docker**. I also use modern developer tools like the **Antigravity CLI** to accelerate prototyping and system integration while keeping codebases modular and reviewable.",
     "source": "faq"
   },
   {
-    "text": "**What makes you a strong candidate for an AI/ML or Systems Engineering internship?**\nI do not just import a model and call `.fit()`. I focus on architecting end-to-end data and machine learning pipelines, ensuring that data ingestion, preprocessing, training, and deployment are structured and modular. More importantly, I plan extensively before writing code: I spend time fully understanding the core business or research problem, mapping out the architecture, and then executing the implementation.",
+    "text": "### What makes you a strong candidate for an AI/ML, Deep Learning, or GenAI internship?\nI do not stop at importing a model and calling `.fit()`. I focus on architecting complete, reliable pipelines covering data ingestion, leak-free validation, parameter-efficient training, deterministic verification, API serving, and containerized deployment. Before writing code, I map out the problem requirements, establish baseline benchmarks, and structure the implementation phase by phase so experiments stay reproducible and maintainable.",
     "source": "faq"
   },
   {
-    "text": "**How do you approach model failures and performance optimization?**\nIn real-world machine learning, nearly 80% of models fail to make it to production. When a model's accuracy or generalizability is poor, I rely on robust validation techniques (such as K-Fold Cross-Validation) and Ensemble Learning (bagging, boosting, and stacking) to build stable predictors. I also use hyperparameter optimization frameworks like `Optuna` to systematically search for the best model parameters rather than guessing.",
+    "text": "### How do you handle GPU and VRAM constraints when training models?\nWorking on a local laptop without a discrete GPU has trained me to be resourceful with compute and memory. I offload GPU-intensive training to **Kaggle Notebooks**, **Google Colab**, and my college GPU server, while combining parameter-efficient techniques like **PEFT/LoRA**, **FP16 mixed precision**, **gradient accumulation**, and memory-safe data loaders to fit large models like Stable Diffusion v1.5 within limited VRAM. For LLM and agentic applications, I pair lightweight local environments with API-based model inference.",
     "source": "faq"
   },
   {
-    "text": "**What is your communication and leadership style, based on your TA experience?**\nGuiding 80+ students as a Teaching Assistant has taught me to be an active listener. When a student brings a coding block, I first focus on understanding their logic and what they are trying to achieve, rather than immediately writing a fix. I outline the resolution path, guide them through it, and invite them to ask follow-up questions. During assessment vivas, if a student does not know the answer, I always take the opportunity to explain the correct answer to them. I believe evaluations should be learning experiences, not just grading checkpoints.",
+    "text": "### How do you verify AI and LLM output reliability?\nBecause LLMs are inherently non-deterministic, I avoid relying purely on subjective LLM self-critique when output accuracy matters. In my **Plain Language Agent**, I embedded a deterministic mathematical verification step directly inside the **LangGraph** state loop: after each draft, the system computes the **Flesch-Kincaid readability score** and routes the output back for targeted revision if it misses the target grade level. Similarly, I use structured **JSON-RPC** tool interfaces via **MCP** to keep agent tool calls predictable and auditable.",
     "source": "faq"
   },
   {
-    "text": "**Are you open to opportunities right now?**\nYes, I am actively seeking AI/ML Engineer, Data Scientist, and GenAI/MLOps internship roles. I am excited to contribute to full-stack ML initiatives where I can build end-to-end pipelines.",
+    "text": "### How do you approach model failures, overfitting, and performance optimization?\nWhen a model underperforms or overfits, I start by auditing the data split for leakage, inspecting class balance, and reviewing concrete error modes through confusion matrices, ROC curves, and per-class metrics (such as minority-class F1 or mAP). From there, I run controlled iterations using **K-Fold Cross-Validation**, targeted data augmentation, systematic hyperparameter search with **Optuna**, and ensemble methods (XGBoost, Gradient Boosting) against a documented baseline rather than tuning blindly.",
     "source": "faq"
   },
   {
-    "text": "# Projects",
+    "text": "### Why did you use ThreadPoolExecutor in Python for your Infosys Springboard text processor?\nIn the **Python Parallel Text Handling Processor**, the pipeline combined file ingestion, regex/keyword compliance checks, SHA-256 hashing, and SQLite writes across 10,000+ chunks. Using `ThreadPoolExecutor` kept worker overhead low and overlapped I/O cleanly for lightweight rule evaluation (~100 chunks/sec). For heavier CPU-bound transforms or neural scoring (such as adding BERT/spaCy models in the future), I would move that stage to `ProcessPoolExecutor` or batched GPU inference to bypass Python's GIL.",
+    "source": "faq"
+  },
+  {
+    "text": "### What is your strongest project, and what did you learn building it?\nMy strongest end-to-end GenAI project is the **Plain Language Agent** ([GitHub](https://github.com/ayush1k/plain-language-agent) | [Live App](https://plain-language-agent.onrender.com/)), a full-stack **LangGraph** pipeline orchestrating **Gemini** and **Llama-3** with a custom **Node.js MCP server**, containerized with **Docker** and deployed on **Render**. The toughest engineering challenge was managing stateful multi-agent routing without infinite loops while keeping JSON-RPC tool synchronization strict. Next, I would add native token-by-token streaming to lower perceived latency and extend the MCP server to ingest external documents via vector retrieval. For Deep Learning and Computer Vision, my strongest public work includes fine-tuning **Stable Diffusion v1.5 with PEFT/LoRA** (only 0.19% trainable parameters) to publish a 500-image **Synthetic Malignant Breast Ultrasound Dataset** on [Kaggle](https://www.kaggle.com/datasets/ayush1k/synthetic-malignant-dataset), and fine-tuning **Facebook DETR (ResNet-50)** to 89% mAP for **Leaf Detection** with custom variable-size PyTorch batching.",
+    "source": "faq"
+  },
+  {
+    "text": "### Can you share details about your M.Tech thesis?\nMy ongoing M.Tech thesis at **IET Lucknow** investigates deep learning frameworks for **multi-label plant leaf disease detection**, specifically addressing co-occurring pathologies and image-level localization. Because the thesis and associated manuscript are still in progress and unpublished, I cannot publicly share the exact model architectures, dataset splits, or benchmark metrics yet—though I am happy to discuss general computer vision and multi-label learning principles in interviews.",
+    "source": "faq"
+  },
+  {
+    "text": "### Can you share details about your IIT Roorkee research internship?\nBetween **March 2026 and July 2026**, I worked as a Research Intern at **IIT Roorkee**, where I assisted in developing the **OpenCV video processing pipeline** for an ongoing real-time deep learning and computer vision road pothole detection project. Because the lab's work is unpublished, I withhold specific architecture, dataset, and evaluation details out of respect for research confidentiality.",
+    "source": "faq"
+  },
+  {
+    "text": "### What certifications and academic credentials do you hold?\nI am an **Oracle Certified Agentic AI Foundations Associate (1Z0-1157-26)** and an **Oracle Cloud Infrastructure 2025 Certified Data Science Professional**. I also qualified for **GATE 2025** and completed **Summer Analytics 2025** at **IIT Guwahati**.",
+    "source": "faq"
+  },
+  {
+    "text": "### What is your communication and leadership style?\nServing as a **Teaching Assistant** for 75–80+ undergraduates at IET Lucknow taught me to lead through active listening. When a student hits a bug or design block, I focus on understanding their reasoning first instead of immediately rewriting their code—mapping out a clear resolution path and encouraging follow-up questions. During viva evaluations, if a student misses a concept, I walk them through the correct explanation so assessments double as learning moments. Earlier, as **Training & Placement (T&P) Coordinator** at REC Kannauj (2023–2025), I also coordinated 5+ placement drives for 200+ candidates, contributing to a 15% increase in offers.",
+    "source": "faq"
+  },
+  {
+    "text": "### Plain Language Agent (Featured GenAI & Agentic AI Project)\n* **Tech Stack:** LangGraph, Gemini, Llama-3, Node.js, Model Context Protocol (MCP), Docker, Render, REST APIs\n* **Links:** [GitHub](https://github.com/ayush1k/plain-language-agent) | [Live App](https://plain-language-agent.onrender.com/) | [YouTube Demo](https://youtu.be/17fMWKVvcSg)\n* **Overview:** A full-stack, stateful Agentic AI application that iteratively simplifies complex text to meet target readability standards.\n* **Key Implementations & Verification:**\n  - Orchestrated a multi-agent **LangGraph** workflow integrating **Gemini** and **Llama-3** models.\n  - Built a custom **Node.js MCP (Model Context Protocol)** server to standardize tool execution and state synchronization over JSON-RPC.\n  - Embedded a deterministic **Flesch-Kincaid readability score** verification loop directly inside the graph so outputs are mathematically checked and routed back for targeted revision until the target grade level is met, avoiding reliance on non-deterministic LLM self-evaluation.\n  - Containerized the full-stack retro-terminal GUI and REST APIs with **Docker** and deployed on **Render**.",
     "source": "projects"
   },
   {
-    "text": "## Research Publications",
+    "text": "### Synthetic Malignant Breast Ultrasound Dataset (Featured Diffusion & PEFT/LoRA Project)\n* **Tech Stack:** PyTorch, Hugging Face Diffusers, PEFT/LoRA, Accelerate, Stable Diffusion v1.5\n* **Links:** [Kaggle Dataset](https://www.kaggle.com/datasets/ayush1k/synthetic-malignant-dataset)\n* **Overview:** A parameter-efficient latent diffusion pipeline built to synthesize malignant breast ultrasound scans for mitigating class imbalance in medical imaging datasets.\n* **Key Implementations & Configuration:**\n  - Fine-tuned **Stable Diffusion v1.5** U-Net cross-attention layers (`to_q`, `to_k`, `to_v`, `to_out.0`) on malignant scans from the **BUSI** dataset using **PEFT/LoRA** (`r=8`, `lora_alpha=16`, dropout `0.05`), training **1.59M parameters (0.19%)** out of 861M base parameters.\n  - Configured memory-efficient training with **FP16** mixed precision, gradient clipping, and gradient accumulation (effective batch size 8) using Hugging Face **Accelerate** on Kaggle GPUs.\n  - Built a reproducible **512x512** latent diffusion inference pipeline (30 denoising steps, CFG scale `7.5`) and published **500 synthetic malignant ultrasound images** on **Kaggle**.",
     "source": "projects"
   },
   {
-    "text": "### Intelligent Task Allocation in Autonomous Underwater Vehicle Swarms Using Ant Colony Optimization and Contract Net Protocol\n* **Overview:** A research paper detailing task distribution architectures in decentralized multi-agent swarms of Autonomous Underwater Vehicles (AUVs).\n* **Methodology:** \n  - Combined **Ant Colony Optimization (ACO)** (a metaheuristic optimization technique inspired by ant behavior to find optimal paths) with the **Contract Net Protocol (CNP)** (a structured negotiation framework where agents bid, award, and execute tasks).\n  - Designed the hybrid system to dynamically allocate tasks among AUVs under communication and resource constraints, minimizing task completion time and swarm energy usage.\n* **Significance:** Highlights expertise in agent-based negotiation, distributed coordination, and heuristic path-planning algorithms.",
+    "text": "### M.Tech Thesis: Multi-Label Plant Leaf Disease Detection (Ongoing Research)\n* **Tech Stack:** PyTorch, Deep Learning, Computer Vision\n* **Status:** Ongoing (IET Lucknow, expected completion May 2027)\n* **Overview:** Graduate thesis research investigating deep learning frameworks for multi-label plant leaf pathology detection under co-occurring disease conditions.\n* **Scope & Confidentiality Note:**\n  - Focuses on accurately recognizing co-occurring leaf diseases and performing image-level localization without dense bounding-box annotations.\n  - Specific model architectures, dataset splits, and benchmark metrics are intentionally withheld as ongoing, unpublished thesis research.",
     "source": "projects"
   },
   {
-    "text": "---",
+    "text": "### Leaf Detection using Transformers (Featured Computer Vision Project)\n* **Tech Stack:** PyTorch, Hugging Face Transformers, DETR, ResNet-50\n* **Links:** [GitHub](https://github.com/ayush1k/leaf-detection-detr)\n* **Overview:** End-to-end Vision Transformer object detection pipeline for identifying botanical leaves.\n* **Key Implementations & Metrics:**\n  - Fine-tuned Facebook's DEtection Transformer (**DETR**) with a **ResNet-50** backbone using **AdamW** (`lr=1e-5`), achieving **89% mAP** (mean Average Precision).\n  - Implemented a custom PyTorch `collate_fn` for variable-sized image batching and target padding within Hugging Face Transformers.",
     "source": "projects"
   },
   {
-    "text": "## Machine Learning Projects",
+    "text": "### Python Parallel Text Handling Processor (Infosys Springboard Internship Project)\n* **Tech Stack:** Python, ThreadPoolExecutor, SQLite, Streamlit, Pandas, Plotly, Matplotlib, ReportLab, SMTP\n* **Links:** [GitHub](https://github.com/ayush1k/Python-Parallel-Text-Handling-Processor)\n* **Overview:** A modular, concurrent Python text-processing and compliance-scoring system with deduplicated storage and interactive analytics.\n* **Key Implementations & Performance:**\n  - Implemented parallel chunk scoring using `ThreadPoolExecutor` across **10,000+ text chunks** and **100+ configurable compliance rules** (regex, keyword, phrase, length, and casing rules) at ~100 chunks/second.\n  - Added **SHA-256 hash-based deduplication** backed by an indexed **SQLite** database and a frequency-based automatic rule suggestion module.\n  - Built an interactive **Streamlit** dashboard supporting live batch execution, regex/keyword search, **Plotly/Matplotlib** analytics, CSV export, automated **ReportLab PDF** reporting, and optional SMTP email alerts.",
     "source": "projects"
   },
   {
-    "text": "## Financial Dashboard with AI Chatbot (Scikit-learn, Hugging Face, Flask, React)\n* **Overview:** Full-stack dashboard serving financial visualizations and predictive metrics alongside a conversational chatbot assistant.\n* **Key Implementations & Metrics:**\n  - Built a predictive pricing engine using Linear Regression, achieving an **R² score of 0.85**.\n  - Fine-tuned a **DialogGPT-medium** model, achieving a **90% relevance score** for financial chat queries.\n  - Developed the end-to-end ML pipeline with a Flask API that serves real-time predictions (with model serialization) to a React frontend.",
+    "text": "### Multi-Modal Agentic OCR & Document Intelligence Hub\n* **Tech Stack:** Hugging Face, Florence-2, Python, Web UI\n* **Overview:** A document intelligence dashboard combining a **Florence-2** vision-language inference engine with an interactive bounding-box visualization interface.\n* **Key Implementations:**\n  - Processes uploaded document images in-memory through the vision-language inference layer.\n  - Extracts structured text alongside spatial bounding box coordinates `[x1, y1, x2, y2]` and dynamically renders aspect-ratio-matched overlays on a canvas layer.",
     "source": "projects"
   },
   {
-    "text": "## AI Humanize GUI (Node.js, Docker, REST API, NLP, Render)\n* **Overview:** A full-stack text rewriting application that converts machine-generated text into natural, human-like writing.\n* **Key Implementations:**\n  - Integrated a hybrid rule-based NLP engine and semantic AI to analyze and rewrite text.\n  - Containerized the application workflow using **Docker** for local development and deployment reliability.\n  - Deployed the service to **Render** via REST API endpoints for scalable cloud access.",
+    "text": "### MedGemma-XRay\n* **Tech Stack:** Python, Jupyter Notebook, Google MedGemma (Vision-Language Model)\n* **Overview:** Automated clinical report-drafting prototype for chest X-ray interpretation.\n* **Key Implementations:**\n  - Uses Google's **MedGemma** vision-language model to analyze chest X-ray imagery and generate structured clinical findings and impressions.",
     "source": "projects"
   },
   {
-    "text": "## Eye Disease Classification (TensorFlow, EfficientNet, Scikit-learn)\n* **Overview:** Deep learning classification system for identifying optical pathologies from retinal fundus images.\n* **Key Implementations & Metrics:**\n  - Fine-tuned **EfficientNetB3** with pre-trained ImageNet weights, achieving a **94% accuracy** on a 4-class eye disease dataset.\n  - Applied data augmentation techniques that improved the minority class F1-score by **12%**.\n  - Generated detailed evaluation metrics including confusion matrices and ROC curves.",
+    "text": "### Urban Parking Dynamic Pricing System (Summer Analytics 2025)\n* **Tech Stack:** Python, Pathway, Bokeh\n* **Overview:** A real-time dynamic pricing engine built for IIT Guwahati's Summer Analytics 2025 that adjusts parking rates based on live occupancy streams and external demand signals.\n* **Key Implementations:**\n  - Modeled baseline occupancy pricing (`Price = Price_prev + alpha * (Occupancy / Capacity)`).\n  - Used the **Pathway** streaming framework to ingest live occupancy feeds alongside external event schedules and weather data to compute dynamic rate multipliers, visualized with **Bokeh**.",
     "source": "projects"
   },
   {
-    "text": "## Leaf Detection using Transformers (PyTorch, Hugging Face, DETR, ResNet-50)\n* **Overview:** Vision Transformer-based object detection system for identifying botanical leaves.\n* **Key Implementations & Metrics:**\n  - Fine-tuned Facebook's DEtection Transformer (**DETR**) with a **ResNet-50** backbone, achieving an **89% mAP** (mean Average Precision).\n  - Optimized the training loop using **AdamW** optimizer with a learning rate of `1e-5`.\n  - Integrated a custom collate function to handle variable-sized image batching using Hugging Face Transformers.",
+    "text": "### Eye Disease Classification\n* **Tech Stack:** TensorFlow, EfficientNetB3, Scikit-learn\n* **Links:** [GitHub](https://github.com/ayush1k/Eye-Disease-Classification-EfficientNetB3)\n* **Overview:** Deep learning classification pipeline for identifying optical pathologies from retinal fundus images.\n* **Key Implementations & Metrics:**\n  - Fine-tuned **EfficientNetB3** with pre-trained ImageNet weights, achieving **94% accuracy** on a 4-class eye disease dataset.\n  - Applied targeted data augmentation that improved minority-class F1-score by **12%**, evaluated via confusion matrices and ROC curves.",
     "source": "projects"
   },
   {
-    "text": "## Comparative Study of ML Algorithms (Scikit-learn, NumPy, Pandas)\n* **Overview:** A systematic benchmark and evaluation of classical machine learning algorithms across multiple datasets.\n* **Key Implementations & Metrics:**\n  - Analyzed **10+ supervised and unsupervised algorithms** (including Linear/Logistic Regression, Decision Trees, SVM, KNN, K-Means, DBSCAN, and PCA) across 5 standard datasets.\n  - Performed hyperparameter tuning using Grid Search and K-Fold Cross-Validation, resulting in **8% to 15% performance improvements**.",
+    "text": "### Research Publication: Intelligent Task Allocation in Autonomous Underwater Vehicle Swarms Using Ant Colony Optimization and Contract Net Protocol\n* **Overview:** Research paper detailing decentralized task distribution architectures for multi-agent swarms of Autonomous Underwater Vehicles (AUVs).\n* **Methodology:**\n  - Combined **Ant Colony Optimization (ACO)** for heuristic path optimization with the **Contract Net Protocol (CNP)** for structured multi-agent bidding, task awarding, and execution.\n  - Designed the hybrid allocation scheme to operate under underwater communication and resource constraints, minimizing task completion time and swarm energy consumption.\n* **Significance:** Demonstrates research grounding in decentralized multi-agent negotiation, swarm coordination, and metaheuristic optimization.",
     "source": "projects"
   },
   {
-    "text": "## Multi-Modal Agentic OCR & Document Intelligence Hub (React, Flask, Hugging Face)\n* **Overview:** A document intelligence dashboard that combines a Flask backend, a **Florence-2** powered vision-language inference engine, and a React/Tailwind frontend.\n* **Key Implementations:**\n  - Uploads document images in-memory and processes them through the inference layer.\n  - Returns extracted text and bounding boxes `[x1, y1, x2, y2]`.\n  - Dynamically draws bounding overlays on a canvas layer matching the aspect ratio of the image.",
+    "text": "### Comparative Study of ML Algorithms\n* **Tech Stack:** Scikit-learn, NumPy, Pandas\n* **Overview:** Systematic benchmark comparing **10+ classical supervised and unsupervised algorithms** (Linear/Logistic Regression, Decision Trees, SVM, KNN, K-Means, DBSCAN, PCA) across 5 standard datasets.\n* **Key Implementations & Metrics:**\n  - Applied Grid Search and K-Fold Cross-Validation to improve baseline model performance by **8% to 15%**.",
     "source": "projects"
   },
   {
-    "text": "## MedGemma-XRay (Jupyter Notebook, Python)\n* **Overview:** Automated clinical reporting tool designed for chest X-ray report drafting.\n* **Key Implementations:**\n  - Leverages Google's **MedGemma** vision-language models to analyze chest X-ray findings and automatically generate structured findings and impressions.",
+    "text": "### Financial Dashboard with AI Chatbot (Earlier Project)\n* **Tech Stack:** Scikit-learn, Hugging Face, Python, Web UI\n* **Links:** [GitHub](https://github.com/ayush1k/Finance-App)\n* **Overview:** Earlier full-stack machine learning application pairing financial trend predictions with a conversational assistant.\n* **Key Implementations & Metrics:**\n  - Built a Linear Regression forecasting module achieving an **$R^2$ score of 0.85** and fine-tuned **DialoGPT-medium** for financial Q&A.\n  - Served serialized model predictions through a REST API to an interactive web frontend.",
     "source": "projects"
   },
   {
-    "text": "## Urban Parking Dynamic Pricing System (Python, Pathway, Bokeh)\n* **Overview:** A dynamic pricing engine that adjusts parking rates based on live occupancy streams and external factors, built for Summer Analytics 2025.\n* **Key Implementations:**\n  - Built baseline occupancy models (`Price = Price_{prev} + α * Occupancy/Capacity`).\n  - Leveraged the **Pathway** streaming framework to process live occupancy feeds.\n  - Ingested external event schedules and weather data streams to dynamically compute rate multipliers.",
+    "text": "### AI Humanize GUI (Earlier Project)\n* **Tech Stack:** Node.js, Docker, REST API, NLP, Render\n* **Links:** [Live App](https://ai-humanizer-1n0f.onrender.com/)\n* **Overview:** Earlier containerized Node.js web application combining rule-based NLP and semantic rewriting via REST APIs, deployed on Render.",
     "source": "projects"
   }
 ]

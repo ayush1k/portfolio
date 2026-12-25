@@ -1,67 +1,113 @@
 # Projects
 
-## Research Publications
+## Featured AI, Deep Learning & Generative AI Projects
 
-### Intelligent Task Allocation in Autonomous Underwater Vehicle Swarms Using Ant Colony Optimization and Contract Net Protocol
-* **Overview:** A research paper detailing task distribution architectures in decentralized multi-agent swarms of Autonomous Underwater Vehicles (AUVs).
-* **Methodology:** 
-  - Combined **Ant Colony Optimization (ACO)** (a metaheuristic optimization technique inspired by ant behavior to find optimal paths) with the **Contract Net Protocol (CNP)** (a structured negotiation framework where agents bid, award, and execute tasks).
-  - Designed the hybrid system to dynamically allocate tasks among AUVs under communication and resource constraints, minimizing task completion time and swarm energy usage.
-* **Significance:** Highlights expertise in agent-based negotiation, distributed coordination, and heuristic path-planning algorithms.
+### Plain Language Agent (Featured GenAI & Agentic AI Project)
+* **Tech Stack:** LangGraph, Gemini, Llama-3, Node.js, Model Context Protocol (MCP), Docker, Render, REST APIs
+* **Links:** [GitHub](https://github.com/ayush1k/plain-language-agent) | [Live App](https://plain-language-agent.onrender.com/) | [YouTube Demo](https://youtu.be/17fMWKVvcSg)
+* **Overview:** A full-stack, stateful Agentic AI application that iteratively simplifies complex text to meet target readability standards.
+* **Key Implementations & Verification:**
+  - Orchestrated a multi-agent **LangGraph** workflow integrating **Gemini** and **Llama-3** models.
+  - Built a custom **Node.js MCP (Model Context Protocol)** server to standardize tool execution and state synchronization over JSON-RPC.
+  - Embedded a deterministic **Flesch-Kincaid readability score** verification loop directly inside the graph so outputs are mathematically checked and routed back for targeted revision until the target grade level is met, avoiding reliance on non-deterministic LLM self-evaluation.
+  - Containerized the full-stack retro-terminal GUI and REST APIs with **Docker** and deployed on **Render**.
+
+### Synthetic Malignant Breast Ultrasound Dataset (Featured Diffusion & PEFT/LoRA Project)
+* **Tech Stack:** PyTorch, Hugging Face Diffusers, PEFT/LoRA, Accelerate, Stable Diffusion v1.5
+* **Links:** [Kaggle Dataset](https://www.kaggle.com/datasets/ayush1k/synthetic-malignant-dataset)
+* **Overview:** A parameter-efficient latent diffusion pipeline built to synthesize malignant breast ultrasound scans for mitigating class imbalance in medical imaging datasets.
+* **Key Implementations & Configuration:**
+  - Fine-tuned **Stable Diffusion v1.5** U-Net cross-attention layers (`to_q`, `to_k`, `to_v`, `to_out.0`) on malignant scans from the **BUSI** dataset using **PEFT/LoRA** (`r=8`, `lora_alpha=16`, dropout `0.05`), training **1.59M parameters (0.19%)** out of 861M base parameters.
+  - Configured memory-efficient training with **FP16** mixed precision, gradient clipping, and gradient accumulation (effective batch size 8) using Hugging Face **Accelerate** on Kaggle GPUs.
+  - Built a reproducible **512x512** latent diffusion inference pipeline (30 denoising steps, CFG scale `7.5`) and published **500 synthetic malignant ultrasound images** on **Kaggle**.
+
+### M.Tech Thesis: Multi-Label Plant Leaf Disease Detection (Ongoing Research)
+* **Tech Stack:** PyTorch, Deep Learning, Computer Vision
+* **Status:** Ongoing (IET Lucknow, expected completion May 2027)
+* **Overview:** Graduate thesis research investigating deep learning frameworks for multi-label plant leaf pathology detection under co-occurring disease conditions.
+* **Scope & Confidentiality Note:**
+  - Focuses on accurately recognizing co-occurring leaf diseases and performing image-level localization without dense bounding-box annotations.
+  - Specific model architectures, dataset splits, and benchmark metrics are intentionally withheld as ongoing, unpublished thesis research.
+
+### Leaf Detection using Transformers (Featured Computer Vision Project)
+* **Tech Stack:** PyTorch, Hugging Face Transformers, DETR, ResNet-50
+* **Links:** [GitHub](https://github.com/ayush1k/leaf-detection-detr)
+* **Overview:** End-to-end Vision Transformer object detection pipeline for identifying botanical leaves.
+* **Key Implementations & Metrics:**
+  - Fine-tuned Facebook's DEtection Transformer (**DETR**) with a **ResNet-50** backbone using **AdamW** (`lr=1e-5`), achieving **89% mAP** (mean Average Precision).
+  - Implemented a custom PyTorch `collate_fn` for variable-sized image batching and target padding within Hugging Face Transformers.
 
 ---
 
-## Machine Learning Projects
+## Applied Systems, Vision-Language & Streaming Projects
 
-## Financial Dashboard with AI Chatbot (Scikit-learn, Hugging Face, Flask, React)
-* **Overview:** Full-stack dashboard serving financial visualizations and predictive metrics alongside a conversational chatbot assistant.
-* **Key Implementations & Metrics:**
-  - Built a predictive pricing engine using Linear Regression, achieving an **R² score of 0.85**.
-  - Fine-tuned a **DialogGPT-medium** model, achieving a **90% relevance score** for financial chat queries.
-  - Developed the end-to-end ML pipeline with a Flask API that serves real-time predictions (with model serialization) to a React frontend.
+### Python Parallel Text Handling Processor (Infosys Springboard Internship Project)
+* **Tech Stack:** Python, ThreadPoolExecutor, SQLite, Streamlit, Pandas, Plotly, Matplotlib, ReportLab, SMTP
+* **Links:** [GitHub](https://github.com/ayush1k/Python-Parallel-Text-Handling-Processor)
+* **Overview:** A modular, concurrent Python text-processing and compliance-scoring system with deduplicated storage and interactive analytics.
+* **Key Implementations & Performance:**
+  - Implemented parallel chunk scoring using `ThreadPoolExecutor` across **10,000+ text chunks** and **100+ configurable compliance rules** (regex, keyword, phrase, length, and casing rules) at ~100 chunks/second.
+  - Added **SHA-256 hash-based deduplication** backed by an indexed **SQLite** database and a frequency-based automatic rule suggestion module.
+  - Built an interactive **Streamlit** dashboard supporting live batch execution, regex/keyword search, **Plotly/Matplotlib** analytics, CSV export, automated **ReportLab PDF** reporting, and optional SMTP email alerts.
 
-## AI Humanize GUI (Node.js, Docker, REST API, NLP, Render)
-* **Overview:** A full-stack text rewriting application that converts machine-generated text into natural, human-like writing.
+### Multi-Modal Agentic OCR & Document Intelligence Hub
+* **Tech Stack:** Hugging Face, Florence-2, Python, Web UI
+* **Overview:** A document intelligence dashboard combining a **Florence-2** vision-language inference engine with an interactive bounding-box visualization interface.
 * **Key Implementations:**
-  - Integrated a hybrid rule-based NLP engine and semantic AI to analyze and rewrite text.
-  - Containerized the application workflow using **Docker** for local development and deployment reliability.
-  - Deployed the service to **Render** via REST API endpoints for scalable cloud access.
+  - Processes uploaded document images in-memory through the vision-language inference layer.
+  - Extracts structured text alongside spatial bounding box coordinates `[x1, y1, x2, y2]` and dynamically renders aspect-ratio-matched overlays on a canvas layer.
 
-## Eye Disease Classification (TensorFlow, EfficientNet, Scikit-learn)
-* **Overview:** Deep learning classification system for identifying optical pathologies from retinal fundus images.
-* **Key Implementations & Metrics:**
-  - Fine-tuned **EfficientNetB3** with pre-trained ImageNet weights, achieving a **94% accuracy** on a 4-class eye disease dataset.
-  - Applied data augmentation techniques that improved the minority class F1-score by **12%**.
-  - Generated detailed evaluation metrics including confusion matrices and ROC curves.
-
-## Leaf Detection using Transformers (PyTorch, Hugging Face, DETR, ResNet-50)
-* **Overview:** Vision Transformer-based object detection system for identifying botanical leaves.
-* **Key Implementations & Metrics:**
-  - Fine-tuned Facebook's DEtection Transformer (**DETR**) with a **ResNet-50** backbone, achieving an **89% mAP** (mean Average Precision).
-  - Optimized the training loop using **AdamW** optimizer with a learning rate of `1e-5`.
-  - Integrated a custom collate function to handle variable-sized image batching using Hugging Face Transformers.
-
-## Comparative Study of ML Algorithms (Scikit-learn, NumPy, Pandas)
-* **Overview:** A systematic benchmark and evaluation of classical machine learning algorithms across multiple datasets.
-* **Key Implementations & Metrics:**
-  - Analyzed **10+ supervised and unsupervised algorithms** (including Linear/Logistic Regression, Decision Trees, SVM, KNN, K-Means, DBSCAN, and PCA) across 5 standard datasets.
-  - Performed hyperparameter tuning using Grid Search and K-Fold Cross-Validation, resulting in **8% to 15% performance improvements**.
-
-## Multi-Modal Agentic OCR & Document Intelligence Hub (React, Flask, Hugging Face)
-* **Overview:** A document intelligence dashboard that combines a Flask backend, a **Florence-2** powered vision-language inference engine, and a React/Tailwind frontend.
+### MedGemma-XRay
+* **Tech Stack:** Python, Jupyter Notebook, Google MedGemma (Vision-Language Model)
+* **Overview:** Automated clinical report-drafting prototype for chest X-ray interpretation.
 * **Key Implementations:**
-  - Uploads document images in-memory and processes them through the inference layer.
-  - Returns extracted text and bounding boxes `[x1, y1, x2, y2]`.
-  - Dynamically draws bounding overlays on a canvas layer matching the aspect ratio of the image.
+  - Uses Google's **MedGemma** vision-language model to analyze chest X-ray imagery and generate structured clinical findings and impressions.
 
-## MedGemma-XRay (Jupyter Notebook, Python)
-* **Overview:** Automated clinical reporting tool designed for chest X-ray report drafting.
+### Urban Parking Dynamic Pricing System (Summer Analytics 2025)
+* **Tech Stack:** Python, Pathway, Bokeh
+* **Overview:** A real-time dynamic pricing engine built for IIT Guwahati's Summer Analytics 2025 that adjusts parking rates based on live occupancy streams and external demand signals.
 * **Key Implementations:**
-  - Leverages Google's **MedGemma** vision-language models to analyze chest X-ray findings and automatically generate structured findings and impressions.
+  - Modeled baseline occupancy pricing (`Price = Price_prev + alpha * (Occupancy / Capacity)`).
+  - Used the **Pathway** streaming framework to ingest live occupancy feeds alongside external event schedules and weather data to compute dynamic rate multipliers, visualized with **Bokeh**.
 
-## Urban Parking Dynamic Pricing System (Python, Pathway, Bokeh)
-* **Overview:** A dynamic pricing engine that adjusts parking rates based on live occupancy streams and external factors, built for Summer Analytics 2025.
-* **Key Implementations:**
-  - Built baseline occupancy models (`Price = Price_{prev} + α * Occupancy/Capacity`).
-  - Leveraged the **Pathway** streaming framework to process live occupancy feeds.
-  - Ingested external event schedules and weather data streams to dynamically compute rate multipliers.
+### Eye Disease Classification
+* **Tech Stack:** TensorFlow, EfficientNetB3, Scikit-learn
+* **Links:** [GitHub](https://github.com/ayush1k/Eye-Disease-Classification-EfficientNetB3)
+* **Overview:** Deep learning classification pipeline for identifying optical pathologies from retinal fundus images.
+* **Key Implementations & Metrics:**
+  - Fine-tuned **EfficientNetB3** with pre-trained ImageNet weights, achieving **94% accuracy** on a 4-class eye disease dataset.
+  - Applied targeted data augmentation that improved minority-class F1-score by **12%**, evaluated via confusion matrices and ROC curves.
+
+---
+
+## Research Publications
+
+### Intelligent Task Allocation in Autonomous Underwater Vehicle Swarms Using Ant Colony Optimization and Contract Net Protocol
+* **Overview:** Research paper detailing decentralized task distribution architectures for multi-agent swarms of Autonomous Underwater Vehicles (AUVs).
+* **Methodology:**
+  - Combined **Ant Colony Optimization (ACO)** for heuristic path optimization with the **Contract Net Protocol (CNP)** for structured multi-agent bidding, task awarding, and execution.
+  - Designed the hybrid allocation scheme to operate under underwater communication and resource constraints, minimizing task completion time and swarm energy consumption.
+* **Significance:** Demonstrates research grounding in decentralized multi-agent negotiation, swarm coordination, and metaheuristic optimization.
+
+---
+
+## Earlier & Archival Projects
+
+### Comparative Study of ML Algorithms
+* **Tech Stack:** Scikit-learn, NumPy, Pandas
+* **Overview:** Systematic benchmark comparing **10+ classical supervised and unsupervised algorithms** (Linear/Logistic Regression, Decision Trees, SVM, KNN, K-Means, DBSCAN, PCA) across 5 standard datasets.
+* **Key Implementations & Metrics:**
+  - Applied Grid Search and K-Fold Cross-Validation to improve baseline model performance by **8% to 15%**.
+
+### Financial Dashboard with AI Chatbot
+* **Tech Stack:** Scikit-learn, Hugging Face, Python, Web UI
+* **Links:** [GitHub](https://github.com/ayush1k/Finance-App)
+* **Overview:** Earlier full-stack machine learning application pairing financial trend predictions with a conversational assistant.
+* **Key Implementations & Metrics:**
+  - Built a Linear Regression forecasting module achieving an **$R^2$ score of 0.85** and fine-tuned **DialoGPT-medium** for financial Q&A.
+  - Served serialized model predictions through a REST API to an interactive web frontend.
+
+### AI Humanize GUI
+* **Tech Stack:** Node.js, Docker, REST API, NLP, Render
+* **Links:** [Live App](https://ai-humanizer-1n0f.onrender.com/)
+* **Overview:** Earlier containerized Node.js web application combining rule-based NLP and semantic rewriting via REST APIs, deployed on Render.
