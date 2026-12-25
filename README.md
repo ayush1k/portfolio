@@ -3,7 +3,7 @@
 Welcome to my personal developer portfolio and interactive AI Twin chatbot space! This project is a monorepo containing a React + Vite frontend and a FastAPI RAG (Retrieval-Augmented Generation) chatbot backend, packaged together into a **single Docker container** served from one port.
 
 ### 🌐 Live Demo
-* **Live Website:** [https://ayush-portfolio-i8ua.onrender.com/](https://ayush-portfolio-i8ua.onrender.com/)
+* **Live Website:** [https://ayush-portfolio-smx6.onrender.com/](https://ayush-portfolio-smx6.onrender.com/) 
 * **AI Twin Chatbot:** Accessible directly via the floating action button on the bottom right of the portfolio (same domain, same port).
 
 ---
