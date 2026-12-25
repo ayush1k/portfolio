@@ -20,6 +20,8 @@ import json
 import os
 import threading
 import time
+import uuid
+from datetime import datetime, timezone
 import urllib.error
 import urllib.request
 from pathlib import Path
@@ -31,6 +33,7 @@ from pydantic import BaseModel, Field
 BASE_DIR = Path(__file__).resolve().parent
 DATA_DIR = BASE_DIR / "data"
 PORTFOLIO_PATH = DATA_DIR / "portfolio.json"
+MESSAGES_PATH = DATA_DIR / "messages.json"
 EXPERIENCE_MD_PATH = DATA_DIR / "experience.md"
 PROJECTS_MD_PATH = DATA_DIR / "projects.md"
 
@@ -40,11 +43,14 @@ TOKEN_TTL_SECONDS = 60 * 60 * 24  # 24 hours
 
 router = APIRouter(tags=["Portfolio & Admin"])
 
-# Simple in-memory rate limiting for /api/admin/login (per client IP)
+# Simple in-memory rate limiting for /api/admin/login and /api/contact (per client IP)
 _login_attempts: dict[str, list[float]] = {}
+_contact_attempts: dict[str, list[float]] = {}
 _login_lock = threading.Lock()
 MAX_LOGIN_ATTEMPTS = 8
 LOGIN_WINDOW_SECONDS = 300  # 5 minutes
+MAX_CONTACT_ATTEMPTS = 5
+CONTACT_WINDOW_SECONDS = 600  # 10 minutes
 
 
 # ---------------------------------------------------------------------------
@@ -147,6 +153,17 @@ class LoginRequest(BaseModel):
     password: str = Field(..., min_length=1, max_length=256)
 
 
+class ContactSubmission(BaseModel):
+    name: str = Field(..., min_length=1, max_length=120)
+    email: str = Field(..., min_length=3, max_length=200)
+    message: str = Field(..., min_length=1, max_length=5000)
+    website: str = Field(default="", max_length=200)  # honeypot anti-spam
+
+
+class MessageUpdateRequest(BaseModel):
+    read: bool
+
+
 # ---------------------------------------------------------------------------
 # Token Helpers (stdlib HMAC-SHA256, zero extra dependencies)
 # ---------------------------------------------------------------------------
@@ -239,6 +256,48 @@ def _record_failed_attempt(client_ip: str) -> None:
 def _clear_attempts(client_ip: str) -> None:
     with _login_lock:
         _login_attempts.pop(client_ip, None)
+
+
+def _check_contact_rate_limit(client_ip: str) -> None:
+    now = time.time()
+    with _login_lock:
+        recent = [t for t in _contact_attempts.get(client_ip, []) if now - t < CONTACT_WINDOW_SECONDS]
+        if len(recent) >= MAX_CONTACT_ATTEMPTS:
+            raise HTTPException(
+                status_code=429,
+                detail="Too many messages sent recently. Please try again later.",
+            )
+        recent.append(now)
+        _contact_attempts[client_ip] = recent
+
+
+def _load_messages() -> list[dict[str, Any]]:
+    if not MESSAGES_PATH.is_file():
+        return []
+    try:
+        data = json.loads(MESSAGES_PATH.read_text(encoding="utf-8"))
+        return data if isinstance(data, list) else []
+    except Exception:
+        return []
+
+
+def _save_messages(messages: list[dict[str, Any]], commit_message: str) -> dict[str, Any]:
+    DATA_DIR.mkdir(parents=True, exist_ok=True)
+    serialized = json.dumps(messages, indent=2, ensure_ascii=False) + "\n"
+    MESSAGES_PATH.write_text(serialized, encoding="utf-8")
+
+    persist_env = os.getenv("PERSIST_MESSAGES_TO_GITHUB", "true").strip().lower()
+    if persist_env in {"0", "false", "no"}:
+        return {"committed": False, "reason": "PERSIST_MESSAGES_TO_GITHUB disabled"}
+
+    if not os.getenv("GITHUB_TOKEN", "").strip():
+        return {"committed": False, "reason": "GITHUB_TOKEN not set"}
+
+    try:
+        return commit_file_to_github("chatbot/data/messages.json", serialized, commit_message)
+    except Exception as exc:
+        print(f"[WARN] Failed to commit messages.json to GitHub: {exc}")
+        return {"committed": False, "error": str(exc)}
 
 
 # ---------------------------------------------------------------------------
@@ -465,3 +524,73 @@ def save_admin_portfolio(
         "commit_errors": commit_errors,
         "rag_reingest_scheduled": rag_reingest_scheduled,
     }
+
+
+@router.post("/api/contact")
+def submit_contact_message(submission: ContactSubmission, request: Request):
+    """Public endpoint to receive messages from the portfolio contact form."""
+    # Silently accept honeypot bot submissions without storing
+    if submission.website.strip():
+        return {"status": "sent"}
+
+    email = submission.email.strip()
+    if "@" not in email or "." not in email.split("@")[-1]:
+        raise HTTPException(status_code=400, detail="Please enter a valid email address.")
+
+    client_ip = request.client.host if request.client else "unknown"
+    _check_contact_rate_limit(client_ip)
+
+    messages = _load_messages()
+    entry = {
+        "id": uuid.uuid4().hex[:12],
+        "name": submission.name.strip(),
+        "email": email,
+        "message": submission.message.strip(),
+        "createdAt": datetime.now(timezone.utc).isoformat(),
+        "read": False,
+    }
+    messages.insert(0, entry)
+    sync_result = _save_messages(messages, f"chore(messages): new message from {entry['name']}")
+    return {"status": "sent", "id": entry["id"], "github_synced": bool(sync_result.get("committed"))}
+
+
+@router.get("/api/admin/messages")
+def get_admin_messages(_: bool = Depends(verify_admin_token)):
+    """Protected endpoint returning all submitted contact messages (newest first)."""
+    messages = _load_messages()
+    unread = sum(1 for m in messages if not m.get("read"))
+    return {"messages": messages, "total": len(messages), "unread": unread}
+
+
+@router.patch("/api/admin/messages/{msg_id}")
+def update_admin_message(
+    msg_id: str,
+    body: MessageUpdateRequest,
+    _: bool = Depends(verify_admin_token),
+):
+    """Mark a message as read or unread."""
+    messages = _load_messages()
+    found = None
+    for m in messages:
+        if m.get("id") == msg_id:
+            m["read"] = body.read
+            found = m
+            break
+    if not found:
+        raise HTTPException(status_code=404, detail="Message not found.")
+
+    state_label = "read" if body.read else "unread"
+    sync_result = _save_messages(messages, f"chore(messages): mark message {msg_id} {state_label}")
+    return {"message": found, "github_synced": bool(sync_result.get("committed"))}
+
+
+@router.delete("/api/admin/messages/{msg_id}")
+def delete_admin_message(msg_id: str, _: bool = Depends(verify_admin_token)):
+    """Delete a contact message by ID."""
+    messages = _load_messages()
+    remaining = [m for m in messages if m.get("id") != msg_id]
+    if len(remaining) == len(messages):
+        raise HTTPException(status_code=404, detail="Message not found.")
+
+    sync_result = _save_messages(remaining, f"chore(messages): delete message {msg_id}")
+    return {"status": "deleted", "id": msg_id, "github_synced": bool(sync_result.get("committed"))}

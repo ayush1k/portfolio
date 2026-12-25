@@ -1,8 +1,13 @@
 import React, { useState, useContext } from 'react';
 import { ThemeContext } from '../context/ThemeContext';
+import { PortfolioContext } from '../context/PortfolioContext';
+import { getBackendUrl } from './ChatbotPage';
 
 const Contact = () => {
   const { theme } = useContext(ThemeContext);
+  const { portfolio } = useContext(PortfolioContext);
+  const header = portfolio.header || {};
+  const socials = header.socials || {};
 
   const headingColor = theme === 'dark' ? 'text-[#e8e6e1]'  : 'text-gray-800';
   const divider      = theme === 'dark' ? 'border-[#2a2a28]' : 'border-gray-200';
@@ -16,8 +21,9 @@ const Contact = () => {
     : 'bg-[#179cf0] hover:bg-[#0f7fd4] text-white';
   const linkColor    = theme === 'dark' ? 'text-[#5b9bd5] hover:text-[#179cf0]' : 'text-[#179cf0] hover:text-[#0f7fd4]';
 
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
-  const [status, setStatus] = useState('');
+  const [formData, setFormData] = useState({ name: '', email: '', message: '', website: '' });
+  const [status, setStatus] = useState({ type: '', text: '' });
+  const [submitting, setSubmitting] = useState(false);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -26,15 +32,33 @@ const Contact = () => {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    setStatus('Sending...');
+    setSubmitting(true);
+    setStatus({ type: 'pending', text: 'Sending...' });
     try {
-      await new Promise(resolve => setTimeout(resolve, 1500));
-      setStatus('Sent! I\'ll get back to you soon.');
-      setFormData({ name: '', email: '', message: '' });
-    } catch {
-      setStatus('Failed to send. Please try again.');
+      const response = await fetch(`${getBackendUrl()}/api/contact`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(formData),
+      });
+      const data = await response.json().catch(() => ({}));
+      if (!response.ok) {
+        throw new Error(data.detail || `Failed to send (${response.status})`);
+      }
+      setStatus({ type: 'success', text: "Sent! I'll get back to you soon." });
+      setFormData({ name: '', email: '', message: '', website: '' });
+    } catch (err) {
+      setStatus({ type: 'error', text: err.message || 'Failed to send. Please try again.' });
+    } finally {
+      setSubmitting(false);
     }
   };
+
+  const email = header.email || 'ayushkumar47834@gmail.com';
+  const linkedin = socials.linkedin || 'https://www.linkedin.com/in/ayushhhhhh/';
+  const github = socials.github || 'https://github.com/ayush1k';
+
+  const linkedinDisplay = linkedin.replace(/^https?:\/\/(www\.)?linkedin\.com/, '').replace(/\/$/, '') || '/in/ayushhhhhh';
+  const githubDisplay = github.replace(/^https?:\/\/(www\.)?github\.com\//, '').replace(/\/$/, '') || 'ayush1k';
 
   return (
     <section id="contact" className="scroll-mt-20 space-y-3">
@@ -45,16 +69,16 @@ const Contact = () => {
       {/* Quick links */}
       <div className="space-y-1.5">
         {[
-          { label: 'Email', value: 'ayushkumar47834@gmail.com', href: 'mailto:ayushkumar47834@gmail.com' },
-          { label: 'LinkedIn', value: '/in/ayushhhhhh', href: 'https://www.linkedin.com/in/ayushhhhhh/' },
-          { label: 'GitHub', value: 'ayush1k', href: 'https://github.com/ayush1k' },
+          { label: 'Email', value: email, href: `mailto:${email}` },
+          { label: 'LinkedIn', value: linkedinDisplay, href: linkedin },
+          { label: 'GitHub', value: githubDisplay, href: github },
         ].map(({ label, value, href }) => (
           <div key={label} className="flex items-center gap-2">
             <span className={`text-[10px] font-semibold uppercase tracking-widest w-14 shrink-0 ${labelColor}`}>
               {label}
             </span>
             <a href={href} target="_blank" rel="noopener noreferrer"
-              className={`text-xs transition-colors ${linkColor}`}>
+              className={`text-xs transition-colors truncate ${linkColor}`}>
               {value}
             </a>
           </div>
@@ -63,10 +87,22 @@ const Contact = () => {
 
       {/* Compact form */}
       <form onSubmit={handleSubmit} className="space-y-2 pt-1">
+        {/* Honeypot anti-spam field */}
+        <input
+          type="text"
+          name="website"
+          value={formData.website}
+          onChange={handleChange}
+          tabIndex={-1}
+          autoComplete="off"
+          aria-hidden="true"
+          className="hidden"
+        />
+
         <div>
           <label htmlFor="contact-name" className={`block text-[10px] font-semibold uppercase tracking-widest mb-1 ${labelColor}`}>Name</label>
           <input
-            type="text" id="contact-name" name="name" required
+            type="text" id="contact-name" name="name" required maxLength={120}
             value={formData.name} onChange={handleChange} placeholder="Your name"
             className={`w-full px-3 py-2 rounded-lg border text-xs focus:outline-none focus:ring-1 focus:ring-blue-400 transition-colors ${inputBg}`}
           />
@@ -74,7 +110,7 @@ const Contact = () => {
         <div>
           <label htmlFor="contact-email" className={`block text-[10px] font-semibold uppercase tracking-widest mb-1 ${labelColor}`}>Email</label>
           <input
-            type="email" id="contact-email" name="email" required
+            type="email" id="contact-email" name="email" required maxLength={200}
             value={formData.email} onChange={handleChange} placeholder="your@email.com"
             className={`w-full px-3 py-2 rounded-lg border text-xs focus:outline-none focus:ring-1 focus:ring-blue-400 transition-colors ${inputBg}`}
           />
@@ -82,21 +118,24 @@ const Contact = () => {
         <div>
           <label htmlFor="contact-message" className={`block text-[10px] font-semibold uppercase tracking-widest mb-1 ${labelColor}`}>Message</label>
           <textarea
-            id="contact-message" name="message" rows="4" required
+            id="contact-message" name="message" rows="4" required maxLength={5000}
             value={formData.message} onChange={handleChange} placeholder="Tell me more..."
             className={`w-full px-3 py-2 rounded-lg border text-xs focus:outline-none focus:ring-1 focus:ring-blue-400 transition-colors resize-none ${inputBg}`}
           />
         </div>
-        <button type="submit"
-          className={`w-full py-2 px-4 rounded-lg text-xs font-semibold transition-all duration-200 active:scale-[0.98] ${btnBg}`}>
-          Send Message
+        <button
+          type="submit"
+          disabled={submitting}
+          className={`w-full py-2 px-4 rounded-lg text-xs font-semibold transition-all duration-200 active:scale-[0.98] disabled:opacity-60 cursor-pointer ${btnBg}`}
+        >
+          {submitting ? 'Sending...' : 'Send Message'}
         </button>
-        {status && (
+        {status.text && (
           <p className={`text-xs text-center ${
-            status.includes('Sent') ? 'text-emerald-500'
-              : status.includes('Sending') ? bodyColor
+            status.type === 'success' ? 'text-emerald-500'
+              : status.type === 'pending' ? bodyColor
               : 'text-red-500'
-          }`}>{status}</p>
+          }`}>{status.text}</p>
         )}
       </form>
     </section>
