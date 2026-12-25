@@ -9,7 +9,7 @@ Responsibilities:
      by llm_engine.py and main.py.
 
 Flow:
-    User Query → Embed with all-MiniLM-L6-v2 → FAISS similarity search
+    User Query → Embed with gemini-embedding-001 → FAISS similarity search
     → Top-k document chunks → Formatted context string
 """
 
@@ -18,7 +18,7 @@ import sys
 from dotenv import load_dotenv
 
 from langchain_community.vectorstores import FAISS
-from langchain_huggingface import HuggingFaceEndpointEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
 # Load .env variables
 load_dotenv()
@@ -27,7 +27,7 @@ load_dotenv()
 # Configuration — must match the values used in ingest.py
 # ---------------------------------------------------------------------------
 VECTORSTORE_DIR = os.path.join(os.path.dirname(__file__), "vectorstore")
-EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+EMBEDDING_MODEL = "gemini-embedding-001"
 
 # Default number of chunks returned per query — higher values improve recall
 # for broad questions (e.g. "list all internships") at the cost of slightly
@@ -57,15 +57,15 @@ def _load_vectorstore():
         )
 
     if _embeddings is None:
-        token = os.getenv("HF_ACCESS_TOKEN")
+        token = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
         if not token:
             raise RuntimeError(
-                "HF_ACCESS_TOKEN is not set in the environment or .env file."
+                "GEMINI_API_KEY is not set in the environment or .env file."
             )
         print(f"[Retriever] Loading hosted embedding model: {EMBEDDING_MODEL}")
-        _embeddings = HuggingFaceEndpointEmbeddings(
+        _embeddings = GoogleGenerativeAIEmbeddings(
             model=EMBEDDING_MODEL,
-            huggingfacehub_api_token=token,
+            google_api_key=token,
         )
 
     if _vectorstore is None:

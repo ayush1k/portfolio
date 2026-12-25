@@ -4,8 +4,8 @@ ingest.py — Data Ingestion Pipeline
 Responsibilities:
   1. Load all Markdown (.md) files from the `data/` directory.
   2. Split them into manageable chunks using RecursiveCharacterTextSplitter.
-  3. Generate dense embeddings for every chunk using the local
-     `sentence-transformers/all-MiniLM-L6-v2` model (no API key required).
+  3. Generate dense embeddings for every chunk using the Google Gemini
+     `gemini-embedding-001` model (requires GEMINI_API_KEY).
   4. Store the embedding vectors in a FAISS index and persist it to disk
      at `vectorstore/` so retriever.py can load it without rebuilding.
 
@@ -20,7 +20,7 @@ from dotenv import load_dotenv
 from langchain_community.document_loaders import DirectoryLoader, TextLoader
 from langchain_text_splitters import RecursiveCharacterTextSplitter
 from langchain_community.vectorstores import FAISS
-from langchain_huggingface import HuggingFaceEndpointEmbeddings
+from langchain_google_genai import GoogleGenerativeAIEmbeddings
 
 # ---------------------------------------------------------------------------
 # Configuration
@@ -30,8 +30,8 @@ load_dotenv()
 DATA_DIR = os.path.join(os.path.dirname(__file__), "data")
 VECTORSTORE_DIR = os.path.join(os.path.dirname(__file__), "vectorstore")
 
-# Local embedding model — fast, runs fully offline, no API key needed.
-EMBEDDING_MODEL = "sentence-transformers/all-MiniLM-L6-v2"
+# Hosted embedding model — lightweight, zero PyTorch / local weights needed.
+EMBEDDING_MODEL = "gemini-embedding-001"
 
 # Chunk settings — smaller chunks keep individual entries (e.g. one internship) intact
 # and prevent unrelated experiences from merging into the same retrieval unit.
@@ -60,7 +60,7 @@ def load_documents():
         glob="**/*.md",
         loader_cls=TextLoader,
         loader_kwargs={"encoding": "utf-8"},
-        show_progress=True,
+        show_progress=False,
     )
     docs = loader.load()
     print(f"[INFO] Loaded {len(docs)} document(s) total.")
@@ -86,18 +86,18 @@ def split_documents(docs):
 
 def build_vectorstore(chunks):
     """
-    Embed each chunk with all-MiniLM-L6-v2 and store in a FAISS index.
+    Embed each chunk with Gemini embeddings and store in a FAISS index.
     The index is persisted to disk so retriever.py can load it instantly.
     """
     print(f"[INFO] Loading embedding model: {EMBEDDING_MODEL}")
-    token = os.getenv("HF_ACCESS_TOKEN")
+    token = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
     if not token:
         raise RuntimeError(
-            "HF_ACCESS_TOKEN is not set in the environment or .env file."
+            "GEMINI_API_KEY is not set in the environment or .env file."
         )
-    embeddings = HuggingFaceEndpointEmbeddings(
+    embeddings = GoogleGenerativeAIEmbeddings(
         model=EMBEDDING_MODEL,
-        huggingfacehub_api_token=token,
+        google_api_key=token,
     )
 
     print("[INFO] Generating embeddings and building FAISS index…")

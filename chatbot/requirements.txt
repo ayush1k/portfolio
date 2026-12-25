@@ -13,15 +13,8 @@ langchain
 langchain-core
 langchain-community
 
-# --- LangChain Hugging Face Integration ---
-langchain-huggingface
-
-# --- Hugging Face SDKs ---
-huggingface-hub
-transformers
-
-# --- Embedding Model (Hugging Face Serverless Inference API, requires HF_ACCESS_TOKEN) ---
-# We use HuggingFaceEndpointEmbeddings via langchain-huggingface.
+# --- LangChain Google Gemini Integration (Embeddings + LLM, requires GEMINI_API_KEY) ---
+langchain-google-genai
 langchain-text-splitters
 
 # --- Vector Database (FAISS — fast, offline, no server required) ---

@@ -27,7 +27,7 @@ from llm_engine import generate_answer
 app = FastAPI(
     title="Ayush Kumar — RAG Portfolio Twin",
     description=(
-        "A production-grade RAG chatbot powered by Qwen/Qwen2.5-7B-Instruct "
+        "A production-grade RAG chatbot powered by Google Gemini (gemini-2.5-flash) "
         "and a FAISS dense-embedding vectorstore. Ask anything about Ayush."
     ),
     version="1.0.0",
@@ -150,7 +150,7 @@ def chat(request: ChatRequest):
             answer_text = str(result)
             suggestions = []
     except EnvironmentError as e:
-        # Missing HF token — configuration error
+        # Missing Gemini API key — configuration error
         raise HTTPException(
             status_code=500,
             detail=str(e),

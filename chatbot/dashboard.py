@@ -6,7 +6,7 @@ from dotenv import load_dotenv
 load_dotenv()
 
 # Check for API key
-hf_token = os.getenv("HF_ACCESS_TOKEN")
+gemini_api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
 
 # Set page configuration with premium design aesthetics in mind
 st.set_page_config(
@@ -70,10 +70,10 @@ if "last_context" not in st.session_state:
 with st.sidebar:
     st.markdown("## 🤖 RAG Engine Settings")
 
-    if hf_token:
-        st.success("HF Token Loaded successfully!")
+    if gemini_api_key:
+        st.success("Gemini API Key loaded successfully!")
     else:
-        st.error("HF_ACCESS_TOKEN not found in environment/.env")
+        st.error("GEMINI_API_KEY not found in environment/.env")
 
     st.markdown("---")
 
@@ -94,8 +94,8 @@ with st.sidebar:
 
     st.markdown("---")
     st.markdown("### ⚙️ System Specifications")
-    st.markdown("- **Embedding Model (API):** `sentence-transformers/all-MiniLM-L6-v2`")
-    st.markdown("- **Generative LLM (API):** `Qwen/Qwen2.5-7B-Instruct`")
+    st.markdown("- **Embedding Model (API):** `gemini-embedding-001`")
+    st.markdown("- **Generative LLM (API):** `gemini-2.5-flash`")
     st.markdown("- **Vector Database:** `FAISS` (Local persistence)")
 
 # ---------------------------------------------------------------------------

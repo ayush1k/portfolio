@@ -2,8 +2,7 @@
 llm_engine.py — LLM Generation Engine
 =======================================
 Responsibilities:
-  1. Connect to `Qwen/Qwen2.5-7B-Instruct` via the Hugging Face Serverless
-     API using an OpenAI-compatible chat completions interface.
+  1. Connect to `gemini-2.5-flash` via the Google Gemini API.
   2. Enforce a strict system prompt so that the model acts as Ayush Kumar's
      digital twin and answers ONLY from the retrieved context — no hallucination.
   3. Append follow-up suggested questions using `|||` delimiter.
@@ -13,7 +12,7 @@ Responsibilities:
 import os
 from dotenv import load_dotenv
 
-from langchain_huggingface import HuggingFaceEndpoint, ChatHuggingFace
+from langchain_google_genai import ChatGoogleGenerativeAI
 from langchain_core.prompts import ChatPromptTemplate, MessagesPlaceholder
 from langchain_core.output_parsers import StrOutputParser
 from langchain_core.messages import HumanMessage, AIMessage
@@ -23,8 +22,7 @@ from langchain_core.messages import HumanMessage, AIMessage
 # ---------------------------------------------------------------------------
 load_dotenv()
 
-MODEL_ID = "Qwen/Qwen2.5-7B-Instruct"
-HF_TOKEN = os.getenv("HF_ACCESS_TOKEN")
+MODEL_ID = "gemini-2.5-flash"
 
 # Chat prompt template using the user-defined portfolio system instructions
 SYSTEM_PROMPT = (
@@ -56,32 +54,29 @@ RAG_PROMPT = ChatPromptTemplate.from_messages([
 _chat_model = None
 
 
-def _get_chat_model() -> ChatHuggingFace:
+def _get_chat_model() -> ChatGoogleGenerativeAI:
     """
-    Lazily initialise the ChatHuggingFace model singleton.
+    Lazily initialise the ChatGoogleGenerativeAI model singleton.
     This avoids re-creating the connection object on every request.
     """
     global _chat_model
 
     if _chat_model is None:
-        if not HF_TOKEN:
+        api_key = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY")
+        if not api_key:
             raise EnvironmentError(
-                "HF_ACCESS_TOKEN is not set. "
+                "GEMINI_API_KEY is not set. "
                 "Add it to your .env file or export it as an environment variable."
             )
 
         print(f"[LLM Engine] Initialising model: {MODEL_ID}")
 
-        endpoint = HuggingFaceEndpoint(
-            repo_id=MODEL_ID,
-            huggingfacehub_api_token=HF_TOKEN,
-            task="conversational",        # required for HF router partner providers
-            max_new_tokens=512,
+        _chat_model = ChatGoogleGenerativeAI(
+            model=MODEL_ID,
+            google_api_key=api_key,
             temperature=0.2,              # low temp for factual, grounded answers
-            repetition_penalty=1.1,
+            max_output_tokens=512,
         )
-
-        _chat_model = ChatHuggingFace(llm=endpoint)
         print("[LLM Engine] Model ready.")
 
     return _chat_model
