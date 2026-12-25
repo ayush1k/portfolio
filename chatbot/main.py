@@ -13,13 +13,25 @@ Run the server:
     uvicorn main:app --reload --host 0.0.0.0 --port 8000
 """
 
+from pathlib import Path
+
 from fastapi import FastAPI, HTTPException
 from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import FileResponse
+from fastapi.staticfiles import StaticFiles
 from pydantic import BaseModel, Field
 import uvicorn
 
 from retriever import retrieve_context
 from llm_engine import generate_answer
+
+# Locate compiled frontend assets (in Docker: /app/static; local: ../main/dist)
+BASE_DIR = Path(__file__).resolve().parent
+STATIC_DIR = BASE_DIR / "static"
+if not STATIC_DIR.is_dir():
+    local_dist = BASE_DIR.parent / "main" / "dist"
+    if local_dist.is_dir():
+        STATIC_DIR = local_dist
 
 # ---------------------------------------------------------------------------
 # FastAPI App Setup
@@ -86,7 +98,10 @@ class HealthResponse(BaseModel):
 # ---------------------------------------------------------------------------
 @app.get("/", tags=["Info"])
 def root():
-    """Welcome endpoint with usage instructions."""
+    """Serve the built frontend when present, otherwise return API info."""
+    index_file = STATIC_DIR / "index.html"
+    if index_file.is_file():
+        return FileResponse(index_file)
     return {
         "name": "Ayush Kumar — RAG Portfolio Twin",
         "description": "Ask me anything about Ayush's experience, projects, and skills.",
@@ -167,6 +182,32 @@ def chat(request: ChatRequest):
         num_chunks_retrieved=num_chunks,
         suggestions=suggestions,
     )
+
+
+# ---------------------------------------------------------------------------
+# Static Frontend Serving (single-container deployment)
+# ---------------------------------------------------------------------------
+ASSETS_DIR = STATIC_DIR / "assets"
+if ASSETS_DIR.is_dir():
+    app.mount("/assets", StaticFiles(directory=str(ASSETS_DIR)), name="assets")
+
+
+@app.get("/{full_path:path}", include_in_schema=False)
+def serve_spa(full_path: str):
+    """Serve static files from the frontend build, falling back to index.html."""
+    if not STATIC_DIR.is_dir():
+        raise HTTPException(status_code=404, detail="Not found")
+
+    static_root = STATIC_DIR.resolve()
+    candidate = (static_root / full_path).resolve()
+    if candidate.is_file() and candidate.is_relative_to(static_root):
+        return FileResponse(candidate)
+
+    index_file = static_root / "index.html"
+    if index_file.is_file():
+        return FileResponse(index_file)
+
+    raise HTTPException(status_code=404, detail="Not found")
 
 
 # ---------------------------------------------------------------------------

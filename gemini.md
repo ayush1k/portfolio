@@ -2,7 +2,7 @@
 
 > **Purpose:** This file is the authoritative "System Context" for AI-assisted sessions on this project.
 > Load it at the start of every session to restore full architectural and design awareness.
-> Last updated: 2026-06-21
+> Last updated: 2026-12-25
 
 ---
 
@@ -48,28 +48,41 @@ const scrollToSection = (sectionId) => {
 
 ```
 portfolio/
+├── Dockerfile                      ← Multi-stage Docker build (frontend + FastAPI backend)
+├── .dockerignore                   ← Excludes node_modules, .env, venv, vectorstore, etc.
+├── README.md                       ← Setup, Docker, and Render deployment guide
 ├── gemini.md                       ← This file (session context)
-└── main/                           ← Vite app root
-    ├── index.html                  ← SEO meta, Inter font link
-    ├── package.json
-    ├── vite.config.js
-    └── src/
-        ├── main.jsx                ← Entry point; renders <App> in StrictMode
-        ├── App.jsx                 ← Root; owns currentPage state; renders two-column layout
-        ├── index.css               ← @import "tailwindcss" + Inter font-family + no-scrollbar util
-        ├── context/
-        │   └── ThemeContext.jsx    ← Global light/dark theme state (unchanged)
-        └── components/
-            ├── Navbar.jsx          ← Glassmorphism pill navbar, 8 nav links, mobile hamburger
-            ├── Header.jsx          ← Full-width resume header (name, badges, tagline, socials)
-            ├── About.jsx           ← Left col: orange banner + blue-dot bullet bio
-            ├── Experience.jsx      ← Left col: company + role + date + bullet points
-            ├── Projects.jsx        ← Right col: accordion expand/collapse cards
-            ├── Skills.jsx          ← Right col: category labels + flex-wrap badge pills
-            ├── Education.jsx       ← Right col: institution + degree + highlights
-            ├── Certificates.jsx    ← Right col: certificate cards with skill tags
-            ├── Contact.jsx         ← Right col: quick links + compact 3-field form
-            └── Home.jsx            ← Legacy file (kept but unused; Header.jsx replaced it)
+├── main/                           ← Vite app root
+│   ├── index.html                  ← SEO meta, Inter font link
+│   ├── package.json
+│   ├── vite.config.js
+│   └── src/
+│       ├── main.jsx                ← Entry point; renders <App> in StrictMode
+│       ├── App.jsx                 ← Root; owns currentPage state; renders two-column layout & pings /health
+│       ├── index.css               ← @import "tailwindcss" + Inter font-family + no-scrollbar util
+│       ├── context/
+│       │   └── ThemeContext.jsx    ← Global light/dark theme state (unchanged)
+│       └── components/
+│           ├── Navbar.jsx          ← Glassmorphism pill navbar, 8 nav links, mobile hamburger
+│           ├── Header.jsx          ← Full-width resume header (name, badges, tagline, socials)
+│           ├── About.jsx           ← Left col: orange banner + blue-dot bullet bio
+│           ├── Experience.jsx      ← Left col: company + role + date + bullet points
+│           ├── Projects.jsx        ← Full width: accordion expand/collapse cards
+│           ├── GithubStats.jsx     ← Full width: SVG GitHub contribution calendar & chart
+│           ├── Skills.jsx          ← Right col: category labels + flex-wrap badge pills
+│           ├── Education.jsx       ← Right col: institution + degree + highlights
+│           ├── Certificates.jsx    ← Right col: certificate cards with skill tags
+│           ├── Contact.jsx         ← Right col: quick links + compact 3-field form
+│           ├── ChatbotPage.jsx     ← Full-page RAG AI Twin chat view (same-origin in prod)
+│           ├── ChatbotWidget.jsx   ← Floating chatbot launcher button
+│           └── Home.jsx            ← Legacy file (kept but unused; Header.jsx replaced it)
+└── chatbot/                        ← FastAPI RAG backend & static SPA host
+    ├── data/                       ← Markdown knowledge base files
+    ├── ingest.py                   ← Chunking + Gemini embedding → FAISS index
+    ├── retriever.py                ← FAISS similarity retrieval
+    ├── llm_engine.py               ← Gemini generation + follow-up suggestions
+    ├── main.py                     ← FastAPI routes (/chat, /health) + static serving
+    └── requirements.txt            ← Python dependencies
 ```
 
 ### Page Layout (CRITICAL — matches princesinghai.com exactly)
@@ -257,6 +270,7 @@ const skillCategories = [
 | **ThemeContext** | Unchanged from original — localStorage persistence, system preference, toggleTheme |
 | **Video Showcase** | Beautiful visual placeholder box for future video embedding (responsive aspect-video, dashed borders, icon, light/dark themes). |
 | **GithubStats** | Dynamic year-wise GitHub contributions calendar (2022–2026) and a 30-day daily contributions bar chart (recent activity), natively rendered via SVG with dynamic light (blue) & dark (orange) themes, interactive hover tooltips, and custom loading/error fallback elements. |
+| **RAG Chatbot & Single-Container Deploy** | FastAPI backend (`chatbot/`) powered by Google Gemini (`gemini-embedding-001` + `gemini-2.5-flash`) and FAISS. Root multi-stage `Dockerfile` builds `main/dist` and copies it to `/app/static` so FastAPI serves both the SPA and `/chat` + `/health` on a single port (`$PORT`). `ChatbotPage.jsx` uses same-origin relative URLs (`''`) in production and keeps `localhost:8000` / Codespaces / Gitpod detection for local dev. |
 
 ### 🚧 Placeholder / Needs Real Content
 
@@ -304,3 +318,8 @@ const skillCategories = [
 | Package config | `main/package.json` |
 | Favicon | `main/public/favicon.png` |
 | Context file | `main/src/context/ThemeContext.jsx` |
+| Chatbot UI | `main/src/components/ChatbotPage.jsx` |
+| Chatbot API & SPA host | `chatbot/main.py` |
+| RAG ingestion | `chatbot/ingest.py` |
+| Root Dockerfile | `Dockerfile` |
+| Root dockerignore | `.dockerignore` |

@@ -20,8 +20,13 @@ export const getBackendUrl = () => {
     return `${protocol}//${gitpodUrl}`;
   }
 
-  // Fallback to localhost:8000 for standard local development
-  return 'http://localhost:8000';
+  // Local development fallback
+  if (hostname === 'localhost' || hostname === '127.0.0.1') {
+    return 'http://localhost:8000';
+  }
+
+  // Production: use same-origin relative URLs (served by FastAPI on the same port)
+  return '';
 };
 
 export default function ChatbotPage({ onBackToPortfolio }) {
